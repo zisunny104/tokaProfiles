@@ -27,7 +27,7 @@ final class AdminWindows {
     private static final String BROADCAST = "tokaDisplay.broadcast.manage", MOTD = "tokaDisplay.motd.manage";
     private static final int NOTE_LIMIT = 1000, LEGACY_SHOWN = 30;
     private static final String ICON_NOTE = "textures/items/book_writable", ICON_LEGACY = "textures/items/name_tag", ICON_PLAYER = "textures/items/spyglass",
-            ICON_ANNOUNCE = "textures/items/paper", ICON_BACK = "textures/ui/arrow_left";
+            ICON_ANNOUNCE = "textures/items/paper", ICON_REGION = "textures/items/map_filled", ICON_PROTECT = "textures/items/iron_chestplate", ICON_BACK = "textures/ui/arrow_left";
 
     private final Main plugin;
     private final Forms forms;
@@ -48,7 +48,14 @@ final class AdminWindows {
         return (player.hasPermission(BROADCAST) || player.hasPermission(MOTD)) && player.getServer().getPluginManager().getPlugin("tokaDisplay") != null;
     }
 
-    static boolean allowed(Player player) { return player.hasPermission(NOTE) || player.hasPermission(LEGACY) || announcing(player); }
+    /** True when the player administers protection and tokaProtect, which has the window, is installed. */
+    static boolean protecting(Player player) {
+        return (player.hasPermission("tokaprotect.admin") || player.isOp() || player.hasPermission("toka.identity.admin")) && player.getServer().getPluginManager().getPlugin("tokaProtect") != null;
+    }
+
+    static boolean regioning(Player player) { return player.hasPermission("tokaregions.admin") && player.getServer().getPluginManager().getPlugin("tokaRegions") != null; }
+
+    static boolean allowed(Player player) { return player.hasPermission(NOTE) || player.hasPermission(LEGACY) || announcing(player) || protecting(player) || regioning(player); }
 
     void open(Player player) {
         if (!allowed(player)) { player.sendMessage(t("err.noNotePermission")); return; }
@@ -59,6 +66,9 @@ final class AdminWindows {
             items.add(Forms.Item.of(t("ui.admin.btnOverview"), ICON_PLAYER, p -> pick(p, "", null, (q, id) -> overview.open(q, id, this::open), this::open)));
         }
         if (player.hasPermission(LEGACY)) items.add(Forms.Item.of(t("ui.admin.btnLegacy"), ICON_LEGACY, p -> legacySearch(p, "")));
+        if (regioning(player))
+            items.add(Forms.Item.of(t("ui.admin.btnRegions"), ICON_REGION, p -> plugin.getServer().dispatchCommand(p, "region menu")));
+        if (protecting(player)) items.add(Forms.Item.of(t("ui.admin.btnProtect"), ICON_PROTECT, p -> plugin.getServer().dispatchCommand(p, "protect menu")));
         if (announcing(player)) items.add(Forms.Item.of(t("ui.admin.btnAnnounce"), ICON_ANNOUNCE, p -> plugin.getServer().dispatchCommand(p, "display")));
         forms.menu(player, t("ui.admin.title"), "", items);
     }

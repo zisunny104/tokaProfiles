@@ -173,6 +173,8 @@ ui:
     btnOverview: "玩家總覽"
     btnLegacy: "舊名稱"
     btnAnnounce: "公告管理"
+    btnRegions: "區域管理"
+    btnProtect: "保護管理"
     accept: "確認"
     pick:
       title: "選擇玩家"
