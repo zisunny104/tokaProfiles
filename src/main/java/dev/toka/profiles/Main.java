@@ -137,7 +137,7 @@ public final class Main extends PluginBase implements cn.nukkit.event.Listener {
   sender.sendMessage(messages.text("legacy.summary",book.size(),book.unclaimed(),waiting.size()));
   for(var record:waiting)sender.sendMessage(messages.text("legacy.waiting",record.name(),record.disputed()));
  }
- private void suggest(String name,CommandParameter[]... forms){Command registered=(Command)getCommand(name);if(registered==null)return;registered.getCommandParameters().clear();for(int i=0;i<forms.length;i++)registered.addCommandParameters("choice"+i,forms[i]);}
+ private void suggest(String name,CommandParameter[]... forms){Command registered=(Command)getCommand(name);if(registered==null)return;var rebuilt=new java.util.HashMap<String,CommandParameter[]>();for(int i=0;i<forms.length;i++)rebuilt.put("choice"+i,forms[i]);registered.setCommandParameters(rebuilt);}
  private java.nio.file.Path localPath(String value){var root=getDataFolder().toPath().toAbsolutePath().normalize();var path=root.resolve(value).normalize();if(path.equals(root)||!path.startsWith(root))throw new IllegalArgumentException(messages.text("err.path.outside"));for(var p=path;p!=null&&p.startsWith(root);p=p.getParent())if(java.nio.file.Files.isSymbolicLink(p))throw new IllegalArgumentException(messages.text("err.path.symlink"));return path;}
  /** Lines of help.profiles look like "tag|text"; the tag names the permission a line needs. Chat help is paged: /profile help [page]. */
  private void sendHelp(CommandSender sender,String page){
