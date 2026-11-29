@@ -193,6 +193,7 @@ citypass:
     land: "Claims"
     profile: "Overview"
     status: "Server status"
+    signs: "Signs"
     help: "Help"
     admin: "Management"
   titleEdit:

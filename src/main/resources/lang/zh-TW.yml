@@ -286,6 +286,7 @@ citypass:
     land: "領地管理"
     profile: "個人總覽"
     status: "伺服狀態"
+    signs: "告示牌"
     help: "幫助頁面"
     admin: "管理"
   titleEdit:

@@ -16,7 +16,7 @@ public class ButtonTextTest {
             "ui.stats.range", "ui.admin.legacy.confirm", "ui.admin.legacy.other", "ui.admin.legacy.item",
             "welcome.next", "welcome.start", "citypass.back", "citypass.close",
             "citypass.main.teleport", "citypass.main.wallet", "citypass.main.shop", "citypass.main.land", "citypass.main.profile",
-            "citypass.main.status", "citypass.main.help", "citypass.main.admin"};
+            "citypass.main.status", "citypass.main.signs", "citypass.main.help", "citypass.main.admin"};
 
     @Test public void buttonLabelsHaveNoColourCodesExceptLeadingRed() {
         Messages messages = new Messages(getClass().getClassLoader(), Path.of("target", "no-lang-folder"), "zh-TW", new ArrayList<String>()::add);

@@ -124,7 +124,7 @@ final class CityPass implements Listener {
     private static final String ICON_PORTAL = "textures/items/compass_item", ICON_WALLET = "textures/items/gold_ingot", ICON_SHOP = "textures/items/emerald",
             ICON_LAND = "textures/items/map_filled", ICON_PROFILE = "textures/items/name_tag", ICON_STATUS = "textures/items/clock_item",
             ICON_HELP = "textures/items/book_written", ICON_ADMIN = "textures/items/diamond", ICON_CLOSE = "textures/ui/cancel", ICON_BACK = "textures/ui/arrow_left",
-            ICON_TITLE = "textures/items/name_tag";
+            ICON_TITLE = "textures/items/name_tag", ICON_SIGNS = "textures/items/sign";
 
     private Forms.Item command(String label, String icon, String command) {
         return Forms.Item.of(label, icon, p -> plugin.getServer().dispatchCommand(p, command));
@@ -138,6 +138,9 @@ final class CityPass implements Listener {
                 command(text("citypass.main.shop"), ICON_SHOP, "shop"), command(text("citypass.main.land"), ICON_LAND, "land menu"),
                 Forms.Item.of(text("citypass.main.profile"), ICON_PROFILE, p -> overview.open(p, p.getUniqueId(), this::menu)),
                 Forms.Item.of(text("citypass.main.status"), ICON_STATUS, this::status), Forms.Item.of(text("citypass.main.help"), ICON_HELP, this::help)));
+        var signs = plugin.getServer().getPluginManager().getPlugin("tokaSigns");
+        if (signs != null && signs.isEnabled() && player.hasPermission("tokaSigns.guide"))
+            items.add(command(text("citypass.main.signs"), ICON_SIGNS, "sign guide"));
         if (AdminWindows.allowed(player)) items.add(Forms.Item.of(text("citypass.main.admin"), ICON_ADMIN, admin::open));
         items.add(Forms.Item.of(text("citypass.close"), ICON_CLOSE, p -> { }));
         forms.menu(player, text("citypass.main.title"), "", items);

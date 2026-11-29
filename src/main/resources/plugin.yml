@@ -4,7 +4,7 @@ version: "0.5.30"
 api: ["1.0.0"]
 author: zisunny104
 load: STARTUP
-softdepend: [Plan]
+softdepend: [Plan, tokaSigns]
 description: Nukkit 玩家身分、偏好與稱號服務，並提供背景分批資料搬遷
 commands:
   profile:
