@@ -27,7 +27,8 @@ final class AdminWindows {
     private static final String BROADCAST = "tokaDisplay.broadcast.manage", MOTD = "tokaDisplay.motd.manage";
     private static final int NOTE_LIMIT = 1000, LEGACY_SHOWN = 30;
     private static final String ICON_NOTE = "textures/items/book_writable", ICON_LEGACY = "textures/items/name_tag", ICON_PLAYER = "textures/items/spyglass",
-            ICON_ANNOUNCE = "textures/items/paper", ICON_REGION = "textures/items/map_filled", ICON_PROTECT = "textures/items/iron_chestplate", ICON_BACK = "textures/ui/arrow_left";
+            ICON_ANNOUNCE = "textures/items/paper", ICON_REGION = "textures/items/map_filled", ICON_PROTECT = "textures/items/iron_chestplate", ICON_BACK = "textures/ui/arrow_left",
+            ICON_SIGNS = "textures/items/sign";
 
     private final Main plugin;
     private final Forms forms;
@@ -55,7 +56,22 @@ final class AdminWindows {
 
     static boolean regioning(Player player) { return player.hasPermission("tokaregions.admin") && player.getServer().getPluginManager().getPlugin("tokaRegions") != null; }
 
-    static boolean allowed(Player player) { return player.hasPermission(NOTE) || player.hasPermission(LEGACY) || announcing(player) || protecting(player) || regioning(player); }
+    /** Whether the permission is held and the plugin that has the window runs. */
+    private static boolean has(Player player, String plugin, String... permissions) {
+        var found = player.getServer().getPluginManager().getPlugin(plugin);
+        return found != null && found.isEnabled() && java.util.Arrays.stream(permissions).anyMatch(player::hasPermission);
+    }
+
+    static boolean signing(Player player) { return has(player, "tokaSigns", "tokaSigns.manage", "tokaSigns.admin"); }
+
+    static boolean boarding(Player player) { return has(player, "tokaSigns", "tokaSigns.boards", "tokaSigns.admin"); }
+
+    static boolean facilities(Player player) { return has(player, "tokaLand", "tokaland.admin"); }
+
+    static boolean allowed(Player player) {
+        return player.hasPermission(NOTE) || player.hasPermission(LEGACY) || announcing(player) || protecting(player) || regioning(player)
+                || signing(player) || boarding(player) || facilities(player);
+    }
 
     void open(Player player) {
         if (!allowed(player)) { player.sendMessage(t("err.noNotePermission")); return; }
@@ -69,6 +85,9 @@ final class AdminWindows {
         if (regioning(player))
             items.add(Forms.Item.of(t("ui.admin.btnRegions"), ICON_REGION, p -> plugin.getServer().dispatchCommand(p, "region menu")));
         if (protecting(player)) items.add(Forms.Item.of(t("ui.admin.btnProtect"), ICON_PROTECT, p -> plugin.getServer().dispatchCommand(p, "protect menu")));
+        if (facilities(player)) items.add(Forms.Item.of(t("ui.admin.btnFacility"), ICON_REGION, p -> plugin.getServer().dispatchCommand(p, "fac menu")));
+        if (signing(player)) items.add(Forms.Item.of(t("ui.admin.btnSigns"), ICON_SIGNS, p -> plugin.getServer().dispatchCommand(p, "sign menu")));
+        if (boarding(player)) items.add(Forms.Item.of(t("ui.admin.btnBoards"), ICON_SIGNS, p -> plugin.getServer().dispatchCommand(p, "sign boards")));
         if (announcing(player)) items.add(Forms.Item.of(t("ui.admin.btnAnnounce"), ICON_ANNOUNCE, p -> plugin.getServer().dispatchCommand(p, "display")));
         forms.menu(player, t("ui.admin.title"), "", items);
     }

@@ -127,6 +127,9 @@ ui:
     btnAnnounce: "Announcements"
     btnRegions: "Regions"
     btnProtect: "Protection"
+    btnFacility: "Facility here"
+    btnSigns: "Manage signs"
+    btnBoards: "Scrolling boards"
     accept: "Confirm"
     pick:
       title: "Choose a player"

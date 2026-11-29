@@ -175,6 +175,9 @@ ui:
     btnAnnounce: "公告管理"
     btnRegions: "區域管理"
     btnProtect: "保護管理"
+    btnFacility: "腳下設施"
+    btnSigns: "告示牌管理"
+    btnBoards: "跑馬燈看板"
     accept: "確認"
     pick:
       title: "選擇玩家"
