@@ -1,0 +1,264 @@
+# tokaProfiles English language file (en-US). Keys, arguments and colours match zh-TW.yml.
+cmd:
+  profiles:
+    usageTitle: "/profile title <player name or UUID> [title | clear]"
+help:
+  footer: "§7Page §a${0}§7/§a${1}§7; use §e/profile help <page>§7 to turn"
+  profiles:
+    - "*|§6=== §f§ltokaProfiles help§r §6=== §7(<required>, [optional])"
+    - "*|§e/profile §7- §bOpen City Pass (overview, teleport, wallet, claims); players only"
+    - "*|§e/profile help [page] §7- §bShow this help"
+    - "self|§bYour title (needs tokaProfiles.title.self):"
+    - "self|§e/profile mytitle §7- §bShow your title"
+    - "self|§e/profile mytitle <title> §7- §bSet your title (length limit and cooldown; colours need tokaProfiles.title.color, use & instead of §)"
+    - "self|§e/profile mytitle clear §7- §bClear your title"
+    - "title|§bPlayer titles (admins, needs tokaProfiles.title.admin):"
+    - "title|§e/profile title <player or UUID> §7- §bShow the player's title"
+    - "title|§e/profile title <player or UUID> <title> §7- §bSet a title (spaces and § colours allowed, at most ${0} characters, no control characters)"
+    - "title|§e/profile title <player or UUID> clear §7- §bClear the title"
+    - "title|§7/profile titles is the same as /profile title; use the UUID when a name matches several players"
+    - "note|§bNotes and overview (admins, needs tokaProfiles.note):"
+    - "note|§e/profile <player or UUID> §7- §bOpen the player's overview with notes and old names"
+    - "note|§e/profile admin §7- §bOpen the management window: notes, old names, overview"
+    - "note|§e/profile note <player or UUID> §7- §bShow the note"
+    - "note|§e/profile note <player or UUID> <text> §7- §bReplace the whole note (at most 1000 characters)"
+    - "note|§e/profile note <player or UUID> clear §7- §bClear the note"
+    - "legacy|§bOld names (admins, needs tokaProfiles.legacy):"
+    - "legacy|§e/profile legacy [list] §7- §bCount old names and names waiting for confirmation"
+    - "legacy|§e/profile legacy confirm <old name> <player or UUID> §7- §bConfirm an old name belongs to the player"
+    - "plan|§bPlan display (admins, needs tokaProfiles.admin):"
+    - "plan|§e/profile plan status §7- §bPlan display settings"
+    - "plan|§e/profile plan mode <auto|enable|disable> §7- §bSet the Plan display mode"
+    - "plan|§e/profile plan fields <all|none|fields...> §7- §bFields to show (exists, title, count)"
+msg:
+  title:
+    show: "§7[Profile]§r §bTitle of §a${0}§b: §a${1}"
+    cleared: "§7[Profile]§r §aCleared the title of ${0}"
+    mine: "§7[Profile]§r §bYour title: §a${0}"
+    mineCleared: "§7[Profile]§r §aYour title was cleared"
+    mineSet: "§7[Profile]§r §aYour title is now: §r${0}"
+    set: "§7[Profile]§r §aSet the title of ${0} to: §r${1}"
+err:
+  noNotePermission: "§7[Profile]§r §cYou do not have permission to manage notes."
+  noLegacyPermission: "§7[Profile]§r §cYou do not have permission to manage old names."
+  legacy:
+    noPlayer: "§7[Profile]§r §cPlayer not found; use the UUID."
+  noTitlePermission: "§7[Profile]§r §cYou do not have permission to change titles."
+  profilesNotReady: "§7[Profile]§r §cProfiles are not ready; the title was not changed."
+  playerOnly: "§7[Profile]§r §cThis command can only be used in game."
+  usage: "§7[Profile]§r §cUsage: §e${0}"
+  title:
+    tooLong: "§7[Profile]§r §cA title is at most ${0} characters"
+    control: "§7[Profile]§r §cA title cannot contain control characters or line breaks"
+    selfNoProfile: "§7[Profile]§r §cYour profile was not found; the title was not changed."
+    selfColour: "§7[Profile]§r §cYou may not use colour codes; the title cannot contain § or &."
+    selfBlank: "§7[Profile]§r §cA title cannot be blank; use clear to remove it."
+    selfLong: "§7[Profile]§r §cA title is at most ${0} characters (without colour codes)"
+    selfBlocked: "§7[Profile]§r §cThe title contains a word that is not allowed."
+    selfWait: "§7[Profile]§r §eYou just changed your title; wait ${0} more seconds."
+    notSaved: "§7[Profile]§r §cTitle not saved: ${0}"
+    noUuid: "§7[Profile]§r §cNo profile for this UUID: ${0}"
+    noPlayer: "§7[Profile]§r §cNo profile for player '${0}'"
+    ambiguous: "§7[Profile]§r §c'${0}' matches several profiles; use the UUID"
+  path:
+    outside: "The path must be inside the plugin data folder"
+    symlink: "Symbolic links are not accepted"
+ui:
+  back: "Back"
+  cancel: "§cCancel"
+  passwordPrompt: "Database password: "
+  overview:
+    heading: "Overview"
+    headingOf: "Overview of ${0}"
+    none: "none"
+    online: "online"
+    sec:
+      base: "Basics"
+      wallet: "Wallet"
+      checkin: "Check-in"
+      land: "Claims"
+      discord: "Discord"
+      notes: "Notes"
+      legacy: "Old names"
+      flow: "Money in and out"
+      trend: "Balance trend"
+    id: "ID: ${0}"
+    aliases: "Former names: ${0}"
+    name: "Name: ${0}"
+    title: "Title: ${0}"
+    identity: "Status: ${0}"
+    household: "Home city: ${0}"
+    chat: "Chat display: ${0}"
+    first: "First joined: ${0}"
+    last: "Last online: ${0}"
+    money: "${0}: ${1}"
+    streak: "${0} days in a row, ${1} in total"
+    lastDay: "Last check-in: ${0}"
+    land: "${0} claims, ${1} rented"
+    discord:
+      linked: "Linked"
+      none: "Not linked"
+      hint: "Type /discord link in game for a code, then /link code:CODE in Discord"
+    legacy: "${0} (village: ${1}, Discord: ${2}, title: ${3})"
+    btn:
+      title: "Change title"
+      stats: "Statistics"
+      wallet: "Wallet"
+      land: "Claims"
+      checkin: "Check in"
+  stats:
+    heading: "Statistics of ${0}"
+    empty: "No data to show yet"
+    streak: "Check-in streak ${0}/${1} days"
+    week: "Check-ins in the last 7 days"
+    flowDays: "Money in and out, last ${0} days (main currency)"
+    income: "In"
+    expense: "Out"
+    net: "Net change: ${0}"
+    trendPoints: "Balance after the last ${0} records (old to new)"
+    landType: "${0}: ${1}"
+    landTotal: "Total area: ${0} blocks"
+    range: "Show last ${0} days"
+  admin:
+    title: "Management"
+    btnNotes: "Notes"
+    btnOverview: "Player overview"
+    btnLegacy: "Old names"
+    btnAnnounce: "Announcements"
+    btnRegions: "Regions"
+    btnProtect: "Protection"
+    accept: "Confirm"
+    pick:
+      title: "Choose a player"
+      hint: "Search to shorten the online list; type the name or UUID of an offline player."
+      search: "Search online players"
+      searchHint: "Part of a name"
+      online: "Online player"
+      none: "(none)"
+      offline: "Offline player name or UUID"
+      offlineHint: "Used first when filled in"
+      missing: "§cChoose or enter a player"
+    notes:
+      title: "Notes on ${0}"
+      current: "Current note"
+      hint: "The new line is added after the note; at most ${0} characters in total."
+      add: "Add a line"
+      addHint: "For example support or a reminder"
+      clear: "Clear the whole note"
+      clearTitle: "Clear note"
+      clearAsk: "Clear the whole note on ${0}?"
+    legacy:
+      title: "Old names"
+      summary: "${0} old names, ${1} unclaimed, ${2} waiting for confirmation"
+      query: "Search old names"
+      queryHint: "Part of a name; empty lists all"
+      list: "Old names waiting for confirmation"
+      none: "No matching old name"
+      more: "${0} found, only the first ${1} listed; narrow the search"
+      item: "${0} (${1} accounts)"
+      detail: "Old name ${0}"
+      name: "Old name: ${0}"
+      village: "Village: ${0}"
+      discord: "Discord: ${0}"
+      oldTitle: "Old title: ${0}"
+      owner: "Account of the old data: ${0}"
+      confirm: "Confirm for ${0}"
+      other: "Choose another player"
+      askTitle: "Confirm old name owner"
+      ask: "Old name: ${0}\nPlayer: ${1}\nUUID: ${2}\nAfter confirming, the name belongs to this account for good."
+log:
+  ready: "§bProfiles ready: §a${0}"
+  storageInitFailed: "§cStorage could not be initialised"
+  loginFailed: "§eHandling the file of player §a${0} §efailed: §a${1}"
+  writerCloseFailed: "§eThe profile writer did not close properly"
+  closeFailed: "§eOld name data did not close properly: §a${0}"
+  displayOld: "§etokaDisplay is too old; titles are not shown on name tags"
+welcome:
+  page1:
+    title: "KASTW - Welcome"
+    text: "Hi ${0}, welcome to the §aKAS.TW§b survival server§r!\nWe are an MCBE survival server from Taiwan, running since 2013. This page shows you around; read it and off you go.\n§e>>Places to know§r\n§bSpawn§r: the teleport area beside it takes you anywhere, and the City Pass (compass) opens the teleport menu too.\n§bResource world§r: mine, chop and gather here; it is the only place on the server where gathering is allowed.\n§bCities§r: you are assigned a city when you join; claims in your own city are cheaper.\n§bShop§r: sell what you gather for silver and buy what you need; type /shop.\n§e>>Money and claims§r\nSilver is the main currency; gold comes from support and events. To build, claim land first: break and click with a wooden hoe to pick two corners, then type /land set <name>; /land tpl sets the teleport point.\n§e>>Join Discord§r\nCome to our Discord! Once your game account is linked, Discord and the game share chat and commands. Three steps:\n1. Type §b/discord link§r in game to get a code\n2. In Discord type §b/link code:YOUR_CODE§r\n3. When you see the link confirmation you are done; the code works once, do not share it\n§e>>Rules§r\n‧ The peace city is a survival map; claims are three-dimensional and include height\n‧ No mining, chopping or other gathering in the peace city; go to the resource world\n‧ Roads and paths of the peace city must not be broken\n‧ City roads in the main world and the 5 blocks above them must not be changed\n‧ Do not destroy what others built\n‧ No cheats or illegal items\n‧ Do not ask admins for permissions\n‧ Be polite and do not spam\nBreaking the rules leads to warnings, loss of items or a ban; for questions or appeals use our Discord.\n§aWhen you are ready, off you go. Have fun!§r"
+  next: "Next"
+  start: "Start playing"
+  ready: "§e>>§bPlayer ${0} is ready to start life on the server d(`･∀･)b§r"
+citypass:
+  inventoryFull: "Your inventory is full; free a slot and join again to receive the City Pass."
+  back: "Back"
+  close: "§cClose"
+  none: "none"
+  main:
+    title: "City Pass"
+    teleport: "Teleport"
+    wallet: "Economy"
+    shop: "Shop"
+    land: "Claims"
+    profile: "Overview"
+    status: "Server status"
+    help: "Help"
+    admin: "Management"
+  titleEdit:
+    title: "Change title"
+    current: "Current title"
+    limit: "At most ${0} characters."
+    limitColour: "At most ${0} characters (without colour codes); use & instead of § for colours."
+    label: "New title"
+    placeholder: "At most ${0} characters"
+    clear: "Clear title"
+  status:
+    title: "Server status"
+    body: "Players online: ${0}/${1}\nTPS: ${2}\nMemory: ${3} MB\nTime: ${4}"
+  help:
+    title: "Guide"
+    teleport:
+      label: "Teleport"
+      title: "Teleport"
+      body: "/portal opens the teleport menu: spawn, cities, warps and your homes.\nNew here? The teleport area beside spawn is the quickest start.\n/spawn takes you back to spawn at any time."
+    land:
+      label: "Claims"
+      title: "Claims"
+      body: "/land menu opens the claim window to manage or visit your claims; /land shows help, /tpl lists claim teleports.\nTo claim: break and click with a wooden hoe to pick two corners, then type /land set <name>. Your own city is cheaper."
+    wallet:
+      label: "Wallet"
+      title: "Wallet"
+      body: "/balance shows your balance, transfers and exchange; /pay <player> <amount> sends money.\nSilver is the main currency; gold comes from support and events."
+    shop:
+      label: "Shop"
+      title: "Shop"
+      body: "/shop opens the shop window: category, section, item and variant; you see the total and sales tax before buying or selling.\nShop signs trade a whole stack at a time with no extra tax."
+    profile:
+      label: "Profile and Discord"
+      title: "Profile and Discord"
+      body: "'Overview' in City Pass shows your name, title, home city, status, wallet, check-in and claims; you can change your title.\nJoin our Discord; after linking, chat and commands work between Discord and the game.\nTo link: type /discord link in game for a code, then /link code:CODE in Discord."
+    rules:
+      label: "Rules"
+      title: "Rules"
+      body: "‧ The peace city is a survival map; claims are three-dimensional and include height\n‧ No mining, chopping or other gathering in the peace city; go to the resource world\n‧ Roads and paths of the peace city must not be broken\n‧ City roads in the main world and the 5 blocks above them must not be changed\n‧ Do not destroy what others built\n‧ No cheats or illegal items\n‧ Do not ask admins for permissions\n‧ Be polite and do not spam\nFor questions or appeals use our Discord."
+  identity:
+    admin: "Admin"
+    sponsor: "Supporter"
+    linked: "Data linked"
+    ordinary: "Player"
+note:
+  usage: "§7Usage: /profile note <player or UUID> [text|clear] (no text shows it)"
+  show: "§7[Profile]§r §bNote on ${0}: §f${1}"
+  none: "§7[Profile]§r §b${0} has no note"
+  saved: "§7[Profile]§r §aSaved the note on ${0}"
+  cleared: "§7[Profile]§r §aCleared the note on ${0}"
+  tooLong: "§7[Profile]§r §cA note is at most 1000 characters"
+legacy:
+  summary: "§b§a${0} §bold names, §a${1} §bunclaimed, §a${2} §bwaiting for confirmation"
+  waiting: "§e${0} §7- accounts asking for it: ${1} (/profile legacy confirm ${0} <player or UUID>)"
+status:
+  noTitle: "(none)"
+plan:
+  missing: '§ePlan was requested but is not ready; /${0} plan mode auto detects it automatically.'
+  detected: '§bPlan detected, current mode §a${0}§b; /${1} plan status shows the settings.'
+  configureFailed: '§ePlan setup not completed: §a${0}'
+  noPermission: '§cYou do not have permission to manage the Plan display.'
+  configured: '§aPlan settings saved; /${0} plan status to view.'
+  usage: '§e/${0} plan status | mode <auto|enable|disable> | fields <all|none|fields...>'
+  exists: 'Has a profile'
+  title: 'Player title'
+  count: 'Number of profiles'
+  ready: '§bPlan player information enabled'
+  unsupported: '§ePlan has no DataExtension Builder API; player information skipped'
+  unavailable: '§ePlan player information unavailable: §a${0}'
