@@ -130,6 +130,10 @@ ui:
     btnFacility: "Facility here"
     btnSigns: "Manage signs"
     btnBoards: "Scrolling boards"
+    btnEconomy: "Economy"
+    btnRewards: "Rewards"
+    btnShop: "Shop"
+    btnWorlds: "Worlds"
     accept: "Confirm"
     pick:
       title: "Choose a player"
@@ -197,6 +201,8 @@ citypass:
     profile: "Overview"
     status: "Server status"
     signs: "Signs"
+    rewards: "Rewards"
+    discord: "Discord"
     help: "Help"
     admin: "Management"
   titleEdit:

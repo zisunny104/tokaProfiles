@@ -178,6 +178,10 @@ ui:
     btnFacility: "腳下設施"
     btnSigns: "告示牌管理"
     btnBoards: "跑馬燈看板"
+    btnEconomy: "經濟管理"
+    btnRewards: "獎勵管理"
+    btnShop: "商店管理"
+    btnWorlds: "世界管理"
     accept: "確認"
     pick:
       title: "選擇玩家"
@@ -290,6 +294,8 @@ citypass:
     profile: "個人總覽"
     status: "伺服狀態"
     signs: "告示牌"
+    rewards: "獎勵"
+    discord: "Discord"
     help: "幫助頁面"
     admin: "管理"
   titleEdit:

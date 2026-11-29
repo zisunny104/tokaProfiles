@@ -1,0 +1,15 @@
+package dev.toka.profiles;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
+
+import java.util.Set;
+import org.junit.Test;
+
+public class EntriesTest {
+    @Test public void onlyRunningPluginsTheReaderMayUse() {
+        assertTrue(Entries.shown(Entries.PLAYER, name -> false, node -> true).isEmpty());
+        assertEquals(1, Entries.shown(Entries.PLAYER, Set.of("tokaPortal", "tokaShop")::contains, node -> false).size());
+        assertEquals(1, Entries.shown(Entries.ADMIN, name -> true, Set.of("tokaShop.none", "tokashop.admin")::contains).size());
+    }
+}
