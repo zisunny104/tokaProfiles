@@ -171,7 +171,7 @@ final class AdminWindows {
         LegacyRecord record = found.get();
         List<String> lines = new ArrayList<>();
         lines.add(t("ui.admin.legacy.name", record.name()));
-        lines.add(t("ui.admin.legacy.village", blank(record.village())));
+        lines.add(t("ui.admin.legacy.region", blank(record.region())));
         lines.add(t("ui.admin.legacy.discord", blank(record.discordId())));
         lines.add(t("ui.admin.legacy.oldTitle", blank(record.title())));
         lines.add(t("ui.admin.legacy.owner", record.uuid() == null ? t("ui.overview.none") : who(record.uuid())));

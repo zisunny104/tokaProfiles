@@ -99,7 +99,7 @@ ui:
       linked: "Linked"
       none: "Not linked"
       hint: "Type /discord link in game for a code, then /link code:CODE in Discord"
-    legacy: "${0} (village: ${1}, Discord: ${2}, title: ${3})"
+    legacy: "${0} (old region: ${1}, Discord: ${2}, title: ${3})"
     btn:
       title: "Change title"
       stats: "Statistics"
@@ -165,7 +165,7 @@ ui:
       item: "${0} (${1} accounts)"
       detail: "Old name ${0}"
       name: "Old name: ${0}"
-      village: "Village: ${0}"
+      region: "Old region: ${0}"
       discord: "Discord: ${0}"
       oldTitle: "Old title: ${0}"
       owner: "Account of the old data: ${0}"

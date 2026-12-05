@@ -79,8 +79,8 @@ public final class Main extends PluginBase implements cn.nukkit.event.Listener {
  }
  /** Every old name that has been taken over, name to account; empty while the plugin is not running. For plugins that replace old names. */
  public static java.util.Map<String,java.util.UUID> legacyResolved(){var self=running;return self==null||self.book==null?java.util.Map.of():self.book.resolved();}
- /** What the old record said about an account that took over a name: village, discordId, title. Empty when it has none. */
- public static java.util.Map<String,String> legacyDetail(java.util.UUID uuid){var self=running;if(self==null||self.book==null)return java.util.Map.of();return self.book.claimedBy(uuid).map(r->java.util.Map.of("name",r.name(),"village",r.village(),"discordId",r.discordId(),"title",r.title())).orElse(java.util.Map.of());}
+ /** What the old record said about an account that took over a name: region (the name of a region), discordId, title. Empty when it has none. */
+ public static java.util.Map<String,String> legacyDetail(java.util.UUID uuid){var self=running;if(self==null||self.book==null)return java.util.Map.of();return self.book.claimedBy(uuid).map(r->java.util.Map.of("name",r.name(),"region",r.region(),"discordId",r.discordId(),"title",r.title())).orElse(java.util.Map.of());}
  /** Fires {@link dev.toka.profiles.event.LegacyResolvedEvent} on the main thread (the takeover is normally made there already). */
  private void announceLegacy(String name,java.util.UUID uuid){
   Runnable fire=()->getServer().getPluginManager().callEvent(new dev.toka.profiles.event.LegacyResolvedEvent(name,uuid));

@@ -21,7 +21,12 @@ public final class LegacyBook implements AutoCloseable {
 
     private LegacyBook(DocumentStore store) throws IOException {
         this.store = store;
-        for (var entry : store.snapshot().values()) { LegacyRecord record = LegacyRecord.fromJson(entry); records.put(key(record.name()), record); }
+        for (var entry : store.snapshot().values()) {
+            // One-time: the old documents call the region "village". Remove this block once every store has been opened by this version.
+            if (entry.has("village")) { entry.addProperty("region", LegacyRecord.text(entry, "village")); entry.remove("village"); store.save(storeKey(entry.get("name").getAsString()), entry); }
+            LegacyRecord record = LegacyRecord.fromJson(entry);
+            records.put(key(record.name()), record);
+        }
     }
 
     public static LegacyBook open(StoreConfig config) throws IOException {

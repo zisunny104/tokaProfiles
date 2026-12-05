@@ -104,7 +104,7 @@ final class Overview {
             var legacy = plugin.legacyOf(id);
             if (!legacy.isEmpty()) {
                 lines.add(section("legacy"));
-                legacy.forEach(entry -> lines.add(t("ui.overview.legacy", entry.get("name"), blank(entry.get("village")), blank(entry.get("discordId")), blank(entry.get("title")))));
+                legacy.forEach(entry -> lines.add(t("ui.overview.legacy", entry.get("name"), blank(entry.get("region")), blank(entry.get("discordId")), blank(entry.get("title")))));
             }
         }
         List<Forms.Item> items = new ArrayList<>();
