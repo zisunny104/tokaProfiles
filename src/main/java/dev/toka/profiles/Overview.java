@@ -101,11 +101,7 @@ final class Overview {
             lines.add(section("notes"));
             String note = profile.preferences().getOrDefault("note", "");
             lines.add(note.isBlank() ? t("ui.overview.none") : note);
-            var legacy = plugin.legacyOf(id);
-            if (!legacy.isEmpty()) {
-                lines.add(section("legacy"));
-                legacy.forEach(entry -> lines.add(t("ui.overview.legacy", entry.get("name"), blank(entry.get("region")), blank(entry.get("discordId")), blank(entry.get("title")))));
-            }
+            plugin.legacyNameOf(id).ifPresent(old -> { lines.add(section("legacy")); lines.add(old); });
         }
         List<Forms.Item> items = new ArrayList<>();
         if (self && viewer.hasPermission("tokaProfiles.title.self")) items.add(Forms.Item.of(t("ui.overview.btn.title"), ICON_TITLE, p -> plugin.cityPass().editTitle(p)));

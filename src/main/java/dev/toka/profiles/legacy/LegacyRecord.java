@@ -15,7 +15,10 @@ public record LegacyRecord(String name, String legacyId, UUID uuid, String title
         note = note == null ? "" : note;
     }
 
-    public LegacyRecord claimed(UUID by) { return new LegacyRecord(name, legacyId, uuid, title, region, discordId, evidence, Set.of(), by, note); }
+    /** The name is taken over: what the old record knew has moved into the profile, so only the region (taken by tokaRegions) is kept for now. */
+    public LegacyRecord claimed(UUID by) { return new LegacyRecord(name, legacyId, uuid, "", region, "", evidence, Set.of(), by, note); }
+
+    public LegacyRecord withoutRegion() { return new LegacyRecord(name, legacyId, uuid, title, "", discordId, evidence, disputed, claimedBy, note); }
 
     public LegacyRecord disputedBy(UUID by) {
         var all = new LinkedHashSet<>(disputed);

@@ -143,8 +143,6 @@ ui:
       linked: "已連結"
       none: "尚未連結"
       hint: "遊戲輸入 /discord link 取得代碼，再到 Discord 輸入 /link code:代碼"
-    # ${0}＝舊名稱 ${1}＝舊區域 ${2}＝Discord ${3}＝舊稱號
-    legacy: "${0}（舊區域：${1}，Discord：${2}，稱號：${3}）"
     btn:
       title: "修改稱號"
       stats: "統計"

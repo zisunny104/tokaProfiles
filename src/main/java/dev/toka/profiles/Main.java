@@ -79,8 +79,8 @@ public final class Main extends PluginBase implements cn.nukkit.event.Listener {
  }
  /** Every old name that has been taken over, name to account; empty while the plugin is not running. For plugins that replace old names. */
  public static java.util.Map<String,java.util.UUID> legacyResolved(){var self=running;return self==null||self.book==null?java.util.Map.of():self.book.resolved();}
- /** What the old record said about an account that took over a name: region (the name of a region), discordId, title. Empty when it has none. */
- public static java.util.Map<String,String> legacyDetail(java.util.UUID uuid){var self=running;if(self==null||self.book==null)return java.util.Map.of();return self.book.claimedBy(uuid).map(r->java.util.Map.of("name",r.name(),"region",r.region(),"discordId",r.discordId(),"title",r.title())).orElse(java.util.Map.of());}
+ /** The region the old record of an account named, handed over once (cleared as it is read); empty when there is none. For tokaRegions, by reflection. */
+ public static String takeLegacyRegion(java.util.UUID uuid){var self=running;if(self==null||self.book==null)return "";try{return self.book.takeRegion(uuid);}catch(java.io.IOException failure){return "";}}
  /** Fires {@link dev.toka.profiles.event.LegacyResolvedEvent} on the main thread (the takeover is normally made there already). */
  private void announceLegacy(String name,java.util.UUID uuid){
   Runnable fire=()->getServer().getPluginManager().callEvent(new dev.toka.profiles.event.LegacyResolvedEvent(name,uuid));
@@ -155,8 +155,8 @@ public final class Main extends PluginBase implements cn.nukkit.event.Listener {
  dev.toka.profiles.legacy.LegacyBook book(){return book;}
  dev.toka.profiles.legacy.Inheritance inheritance(){return inheritance;}
  CityPass cityPass(){return cityPass;}
- /** The old record an account took over, as its fields; empty when it took none. */
- java.util.List<java.util.Map<String,String>> legacyOf(java.util.UUID uuid){var detail=legacyDetail(uuid);return detail.isEmpty()?java.util.List.of():java.util.List.of(detail);}
+ /** The old name an account took over; empty when it took none. */
+ java.util.Optional<String> legacyNameOf(java.util.UUID uuid){return book==null?java.util.Optional.empty():book.claimedBy(uuid).map(r->r.name());}
  private OfflineIdentities offline;
  /** Identities of people who are not online, from LuckPerms and the profile */
  public OfflineIdentities offline(){if(offline==null)offline=new OfflineIdentities(this);return offline;}

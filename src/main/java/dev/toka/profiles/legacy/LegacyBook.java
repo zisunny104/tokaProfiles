@@ -70,6 +70,16 @@ public final class LegacyBook implements AutoCloseable {
         return out;
     }
 
+    /** The region the old record of this account named, once: it is cleared as it is handed over. Empty when there is none. */
+    public synchronized String takeRegion(UUID uuid) throws IOException {
+        Optional<LegacyRecord> found = claimedBy(uuid).filter(r -> !r.region().isBlank());
+        if (found.isEmpty()) return "";
+        LegacyRecord next = found.get().withoutRegion();
+        store.save(storeKey(next.name()), next.toJson());
+        records.put(key(next.name()), next);
+        return found.get().region();
+    }
+
     public synchronized Optional<LegacyRecord> claimedBy(UUID uuid) {
         return records.values().stream().filter(r -> uuid.equals(r.claimedBy())).findFirst();
     }
