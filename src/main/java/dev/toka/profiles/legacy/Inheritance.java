@@ -67,12 +67,45 @@ public final class Inheritance {
         }, main);
     }
 
-    /** An administrator decides: the old name means this account (which must have a profile, so it has logged in once). */
-    public CompletableFuture<String> confirm(String name, UUID uuid) {
+    /**
+     * An administrator decides: the old name means this account (which must have a profile, so it has logged in once). With {@code hours} above 0
+     * the handover is scheduled and can be taken back until then; with 0 it is made at once.
+     */
+    public CompletableFuture<String> confirm(String name, UUID uuid, double hours) {
         Optional<LegacyRecord> record = book.find(name);
         if (record.isEmpty()) return CompletableFuture.completedFuture("找不到舊名稱 " + name);
         if (record.get().claimedBy() != null) return CompletableFuture.completedFuture("舊名稱 " + record.get().name() + " 已由 " + record.get().claimedBy() + " 取回");
         if (profiles.find(uuid).isEmpty()) return CompletableFuture.completedFuture("這個帳號還沒有玩家檔案（需要先登入一次）：" + uuid);
-        return adopt(record.get(), uuid).thenApply(done -> "舊名稱 " + record.get().name() + " 已指定給 " + uuid);
+        if (hours <= 0) return adopt(record.get(), uuid).thenApply(done -> "舊名稱 " + record.get().name() + " 已指定給 " + uuid);
+        long at = System.currentTimeMillis() + (long) (hours * 3600_000L);
+        try {
+            book.schedule(record.get().name(), uuid, at);
+        } catch (IOException failure) {
+            return CompletableFuture.failedFuture(failure);
+        }
+        return CompletableFuture.completedFuture("舊名稱 " + record.get().name() + " 將於 " + new java.text.SimpleDateFormat("MM-dd HH:mm").format(new Date(at)) + " 指定給 " + uuid + "；期間可用 /profile legacy cancel " + record.get().name() + " 取消");
+    }
+
+    /** Takes a scheduled handover back. */
+    public String cancel(String name) throws IOException {
+        Optional<LegacyRecord> record = book.find(name);
+        return record.isPresent() && book.unschedule(record.get().name()) ? "舊名稱 " + record.get().name() + " 的排定已取消" : "沒有排定中的舊名稱 " + name;
+    }
+
+    /** Hands over the names whose time has come; a name whose account has no profile any more is let go with a warning. */
+    public void settle() {
+        for (LegacyRecord record : book.due(System.currentTimeMillis())) {
+            UUID who = record.pending();
+            try {
+                if (profiles.find(who).isEmpty()) {
+                    book.unschedule(record.name());
+                    warn.accept("舊名稱 " + record.name() + " 的排定已取消：找不到帳號 " + who);
+                    continue;
+                }
+                adopt(record, who).exceptionally(failure -> { warn.accept("舊名稱 " + record.name() + " 取回失敗：" + failure.getMessage()); return null; });
+            } catch (IOException failure) {
+                warn.accept("舊名稱 " + record.name() + " 的排定無法更新：" + failure.getMessage());
+            }
+        }
     }
 }

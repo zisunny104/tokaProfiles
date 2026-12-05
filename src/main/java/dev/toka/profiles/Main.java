@@ -37,7 +37,8 @@ public final class Main extends PluginBase implements cn.nukkit.event.Listener {
   new CommandParameter[]{CommandParameter.newEnum("動作",new String[]{"note"}),who,text},
   new CommandParameter[]{CommandParameter.newEnum("動作",new String[]{"legacy"})},
   new CommandParameter[]{CommandParameter.newEnum("動作",new String[]{"legacy"}),CommandParameter.newEnum("列表",new String[]{"list"})},
-  new CommandParameter[]{CommandParameter.newEnum("動作",new String[]{"legacy"}),CommandParameter.newEnum("確認",new String[]{"confirm"}),CommandParameter.newType("舊名稱",CommandParamType.STRING),who},
+  new CommandParameter[]{CommandParameter.newEnum("動作",new String[]{"legacy"}),CommandParameter.newEnum("確認",new String[]{"confirm"}),CommandParameter.newType("舊名稱",CommandParamType.STRING),who,CommandParameter.newEnum("立即",true,new String[]{"now"})},
+  new CommandParameter[]{CommandParameter.newEnum("動作",new String[]{"legacy"}),CommandParameter.newEnum("取消",new String[]{"cancel"}),CommandParameter.newType("舊名稱",CommandParamType.STRING)},
   new CommandParameter[]{CommandParameter.newEnum("動作",new String[]{"admin"})},
   new CommandParameter[]{who},
   new CommandParameter[]{CommandParameter.newEnum("動作",new String[]{"plan"}),CommandParameter.newEnum("Plan動作",new String[]{"status"})},
@@ -49,6 +50,7 @@ public final class Main extends PluginBase implements cn.nukkit.event.Listener {
   book=dev.toka.profiles.legacy.LegacyBook.open(new StoreConfig(backend,localPath("legacy"),1));
   book.listen(this::announceLegacy);
   inheritance=new dev.toka.profiles.legacy.Inheritance(profiles,book,task->getServer().getScheduler().scheduleTask(this,task),line->getLogger().info(line),line->getLogger().warning(line));
+ getServer().getScheduler().scheduleRepeatingTask(this,()->inheritance.settle(),20*60);
   running=this;
   welcome=new Welcome(this,messages);getServer().getPluginManager().registerEvents(welcome,this);
   forms=new Forms();getServer().getPluginManager().registerEvents(forms,this);
@@ -128,14 +130,21 @@ public final class Main extends PluginBase implements cn.nukkit.event.Listener {
  private void legacyCommand(CommandSender sender,String[] args){
   if(!sender.hasPermission("tokaProfiles.legacy")){sender.sendMessage(messages.text("err.noLegacyPermission"));return;}
   if(book==null){sender.sendMessage(messages.text("err.profilesNotReady"));return;}
+  if(args.length>=3&&args[1].equalsIgnoreCase("cancel")){
+   try{sender.sendMessage(inheritance.cancel(String.join(" ",java.util.Arrays.copyOfRange(args,2,args.length))));}catch(java.io.IOException failure){sender.sendMessage(messages.text("err.title.notSaved",failure.getClass().getSimpleName()));}
+   return;
+  }
   if(args.length>=3&&args[1].equalsIgnoreCase("confirm")){
-   java.util.UUID id;try{id=java.util.UUID.fromString(args[args.length-1]);}catch(IllegalArgumentException notUuid){var found=profiles().findByName(args[args.length-1]);if(found.isEmpty()){sender.sendMessage(messages.text("err.legacy.noPlayer"));return;}id=found.get().uuid();}
-   String name=String.join(" ",java.util.Arrays.copyOfRange(args,2,args.length-1));
-   inheritance.confirm(name,id).whenComplete((message,failure)->getServer().getScheduler().scheduleTask(this,()->sender.sendMessage(failure==null?message:messages.text("err.title.notSaved",failure.getClass().getSimpleName()))));return;
+   boolean now=args.length>=4&&args[args.length-1].equalsIgnoreCase("now");
+   int last=now?args.length-2:args.length-1;
+   java.util.UUID id;try{id=java.util.UUID.fromString(args[last]);}catch(IllegalArgumentException notUuid){var found=profiles().findByName(args[last]);if(found.isEmpty()){sender.sendMessage(messages.text("err.legacy.noPlayer"));return;}id=found.get().uuid();}
+   String name=String.join(" ",java.util.Arrays.copyOfRange(args,2,last));
+   inheritance.confirm(name,id,now?0:getConfig().getDouble("legacy.confirm-hours",48)).whenComplete((message,failure)->getServer().getScheduler().scheduleTask(this,()->sender.sendMessage(failure==null?message:messages.text("err.title.notSaved",failure.getClass().getSimpleName()))));return;
   }
   var waiting=book.waiting();
   sender.sendMessage(messages.text("legacy.summary",book.size(),book.unclaimed(),waiting.size()));
   for(var record:waiting)sender.sendMessage(messages.text("legacy.waiting",record.name(),record.disputed()));
+  for(var record:book.scheduled())sender.sendMessage(messages.text("legacy.scheduled",record.name(),record.pending(),new java.text.SimpleDateFormat("MM-dd HH:mm").format(new java.util.Date(record.due()))));
  }
  private void suggest(String name,CommandParameter[]... forms){Command registered=(Command)getCommand(name);if(registered==null)return;var rebuilt=new java.util.HashMap<String,CommandParameter[]>();for(int i=0;i<forms.length;i++)rebuilt.put("choice"+i,forms[i]);registered.setCommandParameters(rebuilt);}
  private java.nio.file.Path localPath(String value){var root=getDataFolder().toPath().toAbsolutePath().normalize();var path=root.resolve(value).normalize();if(path.equals(root)||!path.startsWith(root))throw new IllegalArgumentException(messages.text("err.path.outside"));for(var p=path;p!=null&&p.startsWith(root);p=p.getParent())if(java.nio.file.Files.isSymbolicLink(p))throw new IllegalArgumentException(messages.text("err.path.symlink"));return path;}

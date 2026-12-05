@@ -25,6 +25,8 @@ help:
     - "note|§e/profile note <player or UUID> clear §7- §bClear the note"
     - "legacy|§bOld names (admins, needs tokaProfiles.legacy):"
     - "legacy|§e/profile legacy [list] §7- §bCount old names and names waiting for confirmation"
+    - "legacy|§e/profile legacy confirm <old name> <player> [now] §7- §bAssign an old name; waits legacy.confirm-hours by default, now hands it over at once"
+    - "legacy|§e/profile legacy cancel <old name> §7- §bTake back a scheduled handover"
     - "legacy|§e/profile legacy confirm <old name> <player or UUID> §7- §bConfirm an old name belongs to the player"
     - "plan|§bPlan display (admins, needs tokaProfiles.admin):"
     - "plan|§e/profile plan status §7- §bPlan display settings"
@@ -255,8 +257,10 @@ note:
   cleared: "§7[Profile]§r §aCleared the note on ${0}"
   tooLong: "§7[Profile]§r §cA note is at most 1000 characters"
 legacy:
+  # ${0} old name, ${1} account, ${2} handover time
+  scheduled: "§e${0} §7- scheduled for ${1}, hands over ${2} (/profile legacy cancel ${0})"
   summary: "§b§a${0} §bold names, §a${1} §bunclaimed, §a${2} §bwaiting for confirmation"
-  waiting: "§e${0} §7- accounts asking for it: ${1} (/profile legacy confirm ${0} <player or UUID>)"
+  waiting: "§e${0} §7- accounts asking for it: ${1} (/profile legacy confirm ${0} <player or UUID> [now])"
 status:
   noTitle: "(none)"
 plan:

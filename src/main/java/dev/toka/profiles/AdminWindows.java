@@ -186,7 +186,7 @@ final class AdminWindows {
 
     private void legacyAsk(Player player, String name, UUID account, String query) {
         forms.confirm(player, t("ui.admin.legacy.askTitle"), t("ui.admin.legacy.ask", name, who(account), account), t("ui.admin.accept"), t("ui.cancel"),
-                p -> plugin.inheritance().confirm(name, account).whenComplete((message, failure) -> plugin.getServer().getScheduler().scheduleTask(plugin, () -> {
+                p -> plugin.inheritance().confirm(name, account, plugin.getConfig().getDouble("legacy.confirm-hours", 48)).whenComplete((message, failure) -> plugin.getServer().getScheduler().scheduleTask(plugin, () -> {
                     p.sendMessage(failure == null ? message : t("err.title.notSaved", failure.getClass().getSimpleName()));
                     if (p.isOnline()) legacyList(p, query);
                 })), p -> legacyDetail(p, name, query));

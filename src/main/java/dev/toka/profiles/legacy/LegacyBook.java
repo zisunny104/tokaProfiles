@@ -107,6 +107,35 @@ public final class LegacyBook implements AutoCloseable {
         return true;
     }
 
+    /** The name will mean this account at {@code at}; false when there is no such unclaimed name. */
+    public synchronized boolean schedule(String name, UUID who, long at) throws IOException {
+        LegacyRecord record = records.get(key(name));
+        if (record == null || record.claimedBy() != null) return false;
+        LegacyRecord next = record.scheduled(who, at);
+        store.save(storeKey(name), next.toJson());
+        records.put(key(name), next);
+        return true;
+    }
+
+    /** Takes a scheduled handover back; false when none was waiting. */
+    public synchronized boolean unschedule(String name) throws IOException {
+        LegacyRecord record = records.get(key(name));
+        if (record == null || record.pending() == null) return false;
+        LegacyRecord next = record.unscheduled();
+        store.save(storeKey(name), next.toJson());
+        records.put(key(name), next);
+        return true;
+    }
+
+    /** Names whose scheduled handover is due, and those that wait. */
+    public synchronized List<LegacyRecord> due(long now) {
+        return records.values().stream().filter(r -> r.claimedBy() == null && r.pending() != null && r.due() <= now).toList();
+    }
+
+    public synchronized List<LegacyRecord> scheduled() {
+        return records.values().stream().filter(r -> r.claimedBy() == null && r.pending() != null).sorted(Comparator.comparing(LegacyRecord::due)).toList();
+    }
+
     public void listen(BiConsumer<String, UUID> listener) { listeners.add(listener); }
 
     @Override public synchronized void close() throws IOException { store.close(); }
