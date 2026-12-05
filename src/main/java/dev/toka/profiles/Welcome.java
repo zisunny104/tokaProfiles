@@ -41,7 +41,7 @@ final class Welcome implements Listener {
         }
     }
 
-    /** A new player is registered in a village by tokaRegions, which knows the villages; without it, or without villages, nothing happens. */
+    /** A new player is registered in a city by tokaRegions, which knows the cities; without it, or without cities, nothing happens. */
     private void registerHousehold(Player player) {
         var regions = plugin.getServer().getPluginManager().getPlugin("tokaRegions");
         if (regions == null || !regions.isEnabled()) return;
