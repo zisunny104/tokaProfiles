@@ -46,5 +46,5 @@ title:
     blocked-words: []
 
 legacy:
-  # 管理員用 /profile legacy confirm 指定舊名稱後，等幾小時才交給該帳號（期間可 /profile legacy cancel 取消）。加 now 就立刻交。
+  # 管理員用 /profile legacy confirm 指定舊名稱後，等幾小時才交給該帳號（期間可 /profile legacy cancel 取消）。用 approve 則立刻交（插隊）。
   confirm-hours: 48

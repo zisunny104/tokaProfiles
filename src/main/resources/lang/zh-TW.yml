@@ -48,7 +48,8 @@ help:
     - "note|§e/profile note <玩家名稱或 UUID> clear §7- §b清除備註"
     - "legacy|§b舊名稱（管理員，需要 tokaProfiles.legacy）："
     - "legacy|§e/profile legacy [list] §7- §b列出舊名稱的筆數與等待確認的名稱"
-    - "legacy|§e/profile legacy confirm <舊名稱> <玩家> [now] §7- §b指定舊名稱歸屬；預設等 legacy.confirm-hours 小時，加 now 立刻交"
+    - "legacy|§e/profile legacy confirm <舊名稱> <玩家> §7- §b指定舊名稱歸屬並排隊，等 legacy.confirm-hours 小時（預設 48）後自動交接"
+    - "legacy|§e/profile legacy approve <舊名稱> <玩家> §7- §b插隊：立刻交接，不等緩衝；對排隊中的也有效"
     - "legacy|§e/profile legacy cancel <舊名稱> §7- §b取消排定中的交接"
     - "legacy|§e/profile legacy confirm <舊名稱> <玩家名稱或 UUID> §7- §b確認舊名稱歸屬於該玩家"
     - "plan|§b Plan 展示（管理員，需要 tokaProfiles.admin）："
@@ -369,7 +370,7 @@ legacy:
   # ${0}＝舊名稱 ${1}＝指定的帳號 ${2}＝交接時間
   scheduled: "§e${0} §7- 已排定給 ${1}，${2} 交接（/profile legacy cancel ${0}）"
   summary: "§b舊名稱共 §a${0} §b筆，尚未取回 §a${1} §b筆，等管理員確認 §a${2} §b筆"
-  waiting: "§e${0} §7- 有這些帳號想取回：${1}（/profile legacy confirm ${0} <玩家或 UUID> [now]）"
+  waiting: "§e${0} §7- 有這些帳號想取回：${1}（/profile legacy confirm ${0} <玩家或 UUID>，立即用 approve）"
 
 # ───────────────────────── 狀態字（status） ─────────────────────────
 status:

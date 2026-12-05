@@ -25,7 +25,8 @@ help:
     - "note|§e/profile note <player or UUID> clear §7- §bClear the note"
     - "legacy|§bOld names (admins, needs tokaProfiles.legacy):"
     - "legacy|§e/profile legacy [list] §7- §bCount old names and names waiting for confirmation"
-    - "legacy|§e/profile legacy confirm <old name> <player> [now] §7- §bAssign an old name; waits legacy.confirm-hours by default, now hands it over at once"
+    - "legacy|§e/profile legacy confirm <old name> <player> §7- §bAssign an old name and queue it; hands over after legacy.confirm-hours (default 48)"
+    - "legacy|§e/profile legacy approve <old name> <player> §7- §bJump the queue: hand over at once, also for a queued one"
     - "legacy|§e/profile legacy cancel <old name> §7- §bTake back a scheduled handover"
     - "legacy|§e/profile legacy confirm <old name> <player or UUID> §7- §bConfirm an old name belongs to the player"
     - "plan|§bPlan display (admins, needs tokaProfiles.admin):"
@@ -260,7 +261,7 @@ legacy:
   # ${0} old name, ${1} account, ${2} handover time
   scheduled: "§e${0} §7- scheduled for ${1}, hands over ${2} (/profile legacy cancel ${0})"
   summary: "§b§a${0} §bold names, §a${1} §bunclaimed, §a${2} §bwaiting for confirmation"
-  waiting: "§e${0} §7- accounts asking for it: ${1} (/profile legacy confirm ${0} <player or UUID> [now])"
+  waiting: "§e${0} §7- accounts asking for it: ${1} (/profile legacy confirm ${0} <player or UUID>, or approve to hand over now)"
 status:
   noTitle: "(none)"
 plan:

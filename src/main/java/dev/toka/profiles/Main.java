@@ -37,7 +37,8 @@ public final class Main extends PluginBase implements cn.nukkit.event.Listener {
   new CommandParameter[]{CommandParameter.newEnum("動作",new String[]{"note"}),who,text},
   new CommandParameter[]{CommandParameter.newEnum("動作",new String[]{"legacy"})},
   new CommandParameter[]{CommandParameter.newEnum("動作",new String[]{"legacy"}),CommandParameter.newEnum("列表",new String[]{"list"})},
-  new CommandParameter[]{CommandParameter.newEnum("動作",new String[]{"legacy"}),CommandParameter.newEnum("確認",new String[]{"confirm"}),CommandParameter.newType("舊名稱",CommandParamType.STRING),who,CommandParameter.newEnum("立即",true,new String[]{"now"})},
+  new CommandParameter[]{CommandParameter.newEnum("動作",new String[]{"legacy"}),CommandParameter.newEnum("確認",new String[]{"confirm"}),CommandParameter.newType("舊名稱",CommandParamType.STRING),who},
+  new CommandParameter[]{CommandParameter.newEnum("動作",new String[]{"legacy"}),CommandParameter.newEnum("核准",new String[]{"approve"}),CommandParameter.newType("舊名稱",CommandParamType.STRING),who},
   new CommandParameter[]{CommandParameter.newEnum("動作",new String[]{"legacy"}),CommandParameter.newEnum("取消",new String[]{"cancel"}),CommandParameter.newType("舊名稱",CommandParamType.STRING)},
   new CommandParameter[]{CommandParameter.newEnum("動作",new String[]{"admin"})},
   new CommandParameter[]{who},
@@ -134,9 +135,9 @@ public final class Main extends PluginBase implements cn.nukkit.event.Listener {
    try{sender.sendMessage(inheritance.cancel(String.join(" ",java.util.Arrays.copyOfRange(args,2,args.length))));}catch(java.io.IOException failure){sender.sendMessage(messages.text("err.title.notSaved",failure.getClass().getSimpleName()));}
    return;
   }
-  if(args.length>=3&&args[1].equalsIgnoreCase("confirm")){
-   boolean now=args.length>=4&&args[args.length-1].equalsIgnoreCase("now");
-   int last=now?args.length-2:args.length-1;
+  boolean now=args.length>=3&&args[1].equalsIgnoreCase("approve");
+  if(args.length>=4&&(now||args[1].equalsIgnoreCase("confirm"))){
+   int last=args.length-1;
    java.util.UUID id;try{id=java.util.UUID.fromString(args[last]);}catch(IllegalArgumentException notUuid){var found=profiles().findByName(args[last]);if(found.isEmpty()){sender.sendMessage(messages.text("err.legacy.noPlayer"));return;}id=found.get().uuid();}
    String name=String.join(" ",java.util.Arrays.copyOfRange(args,2,last));
    inheritance.confirm(name,id,now?0:getConfig().getDouble("legacy.confirm-hours",48)).whenComplete((message,failure)->getServer().getScheduler().scheduleTask(this,()->sender.sendMessage(failure==null?message:messages.text("err.title.notSaved",failure.getClass().getSimpleName()))));return;
