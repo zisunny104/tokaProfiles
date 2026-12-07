@@ -13,7 +13,7 @@ final class Entries {
             entry("citypass.main.wallet", "textures/items/gold_ingot", "tokaEconomy", "balance", "tokaEconomy.balance"),
             entry("citypass.main.shop", "textures/items/emerald", "tokaShop", "shop", "tokashop.use"),
             entry("citypass.main.land", "textures/items/map_filled", "tokaLand", "land menu", "tokaland.use"),
-            entry("citypass.main.fly", "textures/items/feather", "tokaLand", "land fly", "tokaland.fly.claim", "tokaprotect.fly.claim", "tokaland.admin", "tokaprotect.admin", "toka.identity.admin"),
+            entry("citypass.main.fly", "textures/items/feather", "tokaLand", "land fly", "tokaland.fly.claim", "tokaland.admin", "toka.identity.admin"),
             entry("citypass.main.rewards", "textures/items/nether_star", "tokaRewards", "reward", "tokaRewards.use"),
             entry("citypass.main.discord", "textures/items/paper", "tokaDiscordLink", "discord", "tokaDiscordLink.use"),
             entry("citypass.main.signs", "textures/items/sign", "tokaSigns", "sign guide", "tokaSigns.guide"));
