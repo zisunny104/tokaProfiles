@@ -115,8 +115,6 @@ final class Overview {
         forms.menu(viewer, self ? t("ui.overview.heading") : t("ui.overview.headingOf", profile.name()), String.join("\n", lines), items);
     }
 
-    private String blank(String value) { return value == null || value.isBlank() ? t("ui.overview.none") : value; }
-
     /** The core keeps the first and the last time a player played in seconds; a value of milliseconds is taken as it is. */
     static String time(long stamp) {
         Instant instant = stamp > 100_000_000_000L ? Instant.ofEpochMilli(stamp) : Instant.ofEpochSecond(stamp);

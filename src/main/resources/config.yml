@@ -31,7 +31,7 @@ identity:
     linked: ""
     ordinary: "§6[普]"
 
-# 名稱標籤中，稱號後面接的分隔文字（需要 tokaDisplay 0.4.0 以上）。沒有稱號就不顯示。
+# 名稱標籤中，稱號後面接的分隔文字（需要 tokaDisplay）。沒有稱號就不顯示。
 nametag:
   title-suffix: "§6-"
 
