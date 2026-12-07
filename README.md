@@ -79,17 +79,47 @@ getServer().getPluginManager().registerEvent(type.asSubclass(Event.class), liste
 
 - **用名稱設定稱號失敗？** 可能有多位玩家同名，請改用 UUID。
 
-### Plan 選用整合
+### Plan 整合
 
-預設自動接入 Plan，提供 `exists`（玩家資料是否存在）、`title`（稱號）、`count`（全服正式資料筆數）；可用 `plan.fields` 選擇欄位或全部關閉。只讀目前啟用的 ProfileRepository，不讀 staging、搬遷名單、legacy ID、別名或玩家偏好，不作身分判定。Plan Provider 讀 volatile immutable index，不等待儲存、不讀世界或玩家物件。資料庫不就緒時回傳 NotReady，避免虛構空資料。
+提供 `exists`（玩家資料是否存在）、`title`（稱號）、`count`（全服資料筆數），不含歷史名稱、舊 ID 或偏好。資料庫未就緒時回報未就緒，不顯示空資料。
 
-使用官方 Plan API（provided）；未安裝/停用/能力不足時略過，Plan 啟用停用及插件卸載會註冊/清除整合。Plan 模式與欄位可用下列管理指令即時套用。語系欄位在 `plan`，走 tokaI18n。Plan 網頁閱覽權限及已保存資料由 Plan 管理；停用欄位或更改標籤不會自動刪除 Plan 的歷史資料。
+模式 `plan.mode`：`auto`（預設，偵測到可用的 Plan 即啟用）、`enable`（未就緒時提示）、`disable`（不提供資料）。欄位 `plan.fields`：`all`（預設）、`none` 或指定欄位。
 
+管理指令：`/profile plan status`、`/profile plan mode <auto|enable|disable>`、`/profile plan fields <all|none|欄位...>`，變更即時套用並寫回設定。API（主執行緒）：`planStatusJson()`、`configurePlan(String mode, String[] fields)`，null 表示沿用。
 
-### Plan 模式與管理指令
+停用欄位或修改欄位文字不會刪除 Plan 已保存的資料；資料保留與閱覽權限由 Plan 管理。
 
-預設 `plan.mode: auto`、`plan.fields: all`。`auto` 偵測到可用 Plan 就啟用；`enable` 未就緒時提示；`disable` 一定不發布。all 僅包含本插件核准的摘要欄位，沒有憑證、Discord ID 或私人座標。
+## 依賴
 
-管理員可用 `/profile plan status`、`/profile plan mode <auto|enable|disable>`、`/profile plan fields <all|none|欄位...>`；變更保存設定且即時套用，保留其他設定及註解。舊 `plan.enabled`／逐項布林仍相容，明確設定的新 mode／fields 優先。
+### 必要
 
-API（主執行緒）：`planStatusJson()`、`configurePlan(String mode, String[] fields)`；null 表示該項沿用。
+| 項目 | 用途 |
+| --- | --- |
+| Nukkit | 伺服器核心 |
+
+### 選用
+
+| 項目 | 用途 |
+| --- | --- |
+| tokaDiscordLink | 城市通的 Discord 入口 |
+| tokaDisplay | 名稱標籤顯示稱號 |
+| tokaEconomy | 城市通的錢包 |
+| tokaLand | 城市通的領地入口 |
+| tokaPortal | 城市通的傳送入口 |
+| tokaProtect | 城市通的飛行與保護入口 |
+| tokaRegions | 顯示戶籍、區域管理入口 |
+| tokaRewards | 顯示簽到紀錄 |
+| tokaShop | 城市通的商店入口 |
+| tokaSigns | 告示牌教學與管理入口 |
+| tokaWorlds | 世界管理入口 |
+| Plan | 統計展示 |
+
+jar 內已包含，不需另外安裝：tokaStorage（GPL-3.0）、tokaI18n（GPL-3.0）、Gson（Apache-2.0）、SnakeYAML（Apache-2.0）、SQLite JDBC（Apache-2.0）、SLF4J（MIT）。
+
+Java 版本見 `pom.xml`。建置：`build.ps1`。
+
+## 授權
+
+以 [GNU General Public License v3.0](LICENSE) 授權。
+
+Copyright © zisunny104 與貢獻者。
