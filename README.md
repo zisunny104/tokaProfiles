@@ -104,9 +104,9 @@ getServer().getPluginManager().registerEvent(type.asSubclass(Event.class), liste
 | tokaDiscordLink | 城市通的 Discord 入口 |
 | tokaDisplay | 名稱標籤顯示稱號 |
 | tokaEconomy | 城市通的錢包 |
-| tokaLand | 城市通的領地入口 |
+| tokaLand | 城市通的領地與飛行入口 |
 | tokaPortal | 城市通的傳送入口 |
-| tokaProtect | 城市通的飛行與保護入口 |
+| tokaProtect | 城市通的保護入口 |
 | tokaRegions | 顯示戶籍、區域管理入口 |
 | tokaRewards | 顯示簽到紀錄 |
 | tokaShop | 城市通的商店入口 |
