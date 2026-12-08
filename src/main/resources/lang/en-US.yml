@@ -203,7 +203,6 @@ citypass:
     profile: "Overview"
     status: "Server status"
     signs: "Signs"
-    fly: "Claim flight"
     rewards: "Rewards"
     discord: "Discord"
     help: "Help"
