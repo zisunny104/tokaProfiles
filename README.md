@@ -15,6 +15,7 @@
 | --- | --- |
 | `/profile` | 開啟城市通查看自己的資料 |
 | `/profile help` | 顯示說明 |
+| `/profile mytitle [稱號｜clear]` | 查看、設定或清除自己的稱號（需要 `tokaProfiles.title.self`） |
 
 ## 管理指令
 
@@ -23,6 +24,8 @@
 | `/profile title` | `/profile title <玩家名稱或 UUID>` | 查看該玩家的稱號 | `tokaProfiles.title.admin` |
 | `/profile title` | `/profile title <玩家名稱或 UUID> <稱號>` | 設定稱號 | `tokaProfiles.title.admin` |
 | `/profile title` | `/profile title <玩家名稱或 UUID> clear` | 清除稱號 | `tokaProfiles.title.admin` |
+| `/profile note` | `/profile note <玩家名稱或 UUID> [文字｜clear]` | 查看、取代或清除備註 | `tokaProfiles.note` |
+| `/profile legacy` | `/profile legacy [list]`、`/profile legacy confirm <舊名稱> <玩家>` | 查看舊名稱、指定歸屬 | `tokaProfiles.legacy` |
 
 `/profile titles` 與 `/profile title` 相同。`tokaProfiles.self` 預設所有人，可開啟城市通；`tokaProfiles.title.admin` 預設 OP。
 
