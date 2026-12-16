@@ -276,3 +276,7 @@ plan:
   ready: '§bPlan player information enabled'
   unsupported: '§ePlan has no DataExtension Builder API; player information skipped'
   unavailable: '§ePlan player information unavailable: §a${0}'
+registration:
+  profile:
+    description: "Player profile and city pass; admins also have title, note, legacy, admin, plan"
+    usage: "/profile [help [page] | mytitle [title|clear] | title <player> [title|clear] | note <player> [text|clear] | legacy [list|confirm <old name> <player>] | admin | plan <status|mode|fields> | <player>]"

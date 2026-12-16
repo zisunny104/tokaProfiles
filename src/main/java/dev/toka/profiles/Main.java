@@ -24,29 +24,31 @@ public final class Main extends PluginBase implements cn.nukkit.event.Listener {
  private dev.toka.profiles.plan.PlanControl planControl;
  @Override public void onEnable(){saveDefaultConfig();
   var who=CommandParameter.newType("玩家或UUID",CommandParamType.TARGET);var text=CommandParameter.newType("文字",CommandParamType.RAWTEXT);
+        messages=new Messages(getClass().getClassLoader(),getDataFolder().toPath(),getConfig().getString("language","zh-TW"),line->getLogger().warning(line));
+        registerCommand("profile", "tokaProfiles.self", messages.text("registration.profile.description"), messages.text("registration.profile.usage"), "profiles");
   suggest("profile",
-  new CommandParameter[]{CommandParameter.newEnum("動作",new String[]{"help"}),CommandParameter.newType("頁",true,CommandParamType.INT)},
-  new CommandParameter[]{CommandParameter.newEnum("動作",new String[]{"mytitle"})},
-  new CommandParameter[]{CommandParameter.newEnum("動作",new String[]{"mytitle"}),CommandParameter.newEnum("清除",new String[]{"clear"})},
-  new CommandParameter[]{CommandParameter.newEnum("動作",new String[]{"mytitle"}),CommandParameter.newType("稱號",CommandParamType.RAWTEXT)},
-  new CommandParameter[]{CommandParameter.newEnum("動作",new String[]{"title","titles"}),who},
-  new CommandParameter[]{CommandParameter.newEnum("動作",new String[]{"title","titles"}),who,CommandParameter.newEnum("清除",new String[]{"clear"})},
-  new CommandParameter[]{CommandParameter.newEnum("動作",new String[]{"title","titles"}),who,CommandParameter.newType("稱號",CommandParamType.RAWTEXT)},
-  new CommandParameter[]{CommandParameter.newEnum("動作",new String[]{"note"}),who},
-  new CommandParameter[]{CommandParameter.newEnum("動作",new String[]{"note"}),who,CommandParameter.newEnum("清除",new String[]{"clear"})},
-  new CommandParameter[]{CommandParameter.newEnum("動作",new String[]{"note"}),who,text},
-  new CommandParameter[]{CommandParameter.newEnum("動作",new String[]{"legacy"})},
-  new CommandParameter[]{CommandParameter.newEnum("動作",new String[]{"legacy"}),CommandParameter.newEnum("列表",new String[]{"list"})},
-  new CommandParameter[]{CommandParameter.newEnum("動作",new String[]{"legacy"}),CommandParameter.newEnum("確認",new String[]{"confirm"}),CommandParameter.newType("舊名稱",CommandParamType.STRING),who},
-  new CommandParameter[]{CommandParameter.newEnum("動作",new String[]{"legacy"}),CommandParameter.newEnum("核准",new String[]{"approve"}),CommandParameter.newType("舊名稱",CommandParamType.STRING),who},
-  new CommandParameter[]{CommandParameter.newEnum("動作",new String[]{"legacy"}),CommandParameter.newEnum("取消",new String[]{"cancel"}),CommandParameter.newType("舊名稱",CommandParamType.STRING)},
-  new CommandParameter[]{CommandParameter.newEnum("動作",new String[]{"admin"})},
+  new CommandParameter[]{CommandParameter.newEnum("動作",unique(new String[]{"help"})),CommandParameter.newType("頁",true,CommandParamType.INT)},
+  new CommandParameter[]{CommandParameter.newEnum("動作",unique(new String[]{"mytitle"}))},
+  new CommandParameter[]{CommandParameter.newEnum("動作",unique(new String[]{"mytitle"})),CommandParameter.newEnum("清除",unique(new String[]{"clear"}))},
+  new CommandParameter[]{CommandParameter.newEnum("動作",unique(new String[]{"mytitle"})),CommandParameter.newType("稱號",CommandParamType.RAWTEXT)},
+  new CommandParameter[]{CommandParameter.newEnum("動作",unique(new String[]{"title","titles"})),who},
+  new CommandParameter[]{CommandParameter.newEnum("動作",unique(new String[]{"title","titles"})),who,CommandParameter.newEnum("清除",unique(new String[]{"clear"}))},
+  new CommandParameter[]{CommandParameter.newEnum("動作",unique(new String[]{"title","titles"})),who,CommandParameter.newType("稱號",CommandParamType.RAWTEXT)},
+  new CommandParameter[]{CommandParameter.newEnum("動作",unique(new String[]{"note"})),who},
+  new CommandParameter[]{CommandParameter.newEnum("動作",unique(new String[]{"note"})),who,CommandParameter.newEnum("清除",unique(new String[]{"clear"}))},
+  new CommandParameter[]{CommandParameter.newEnum("動作",unique(new String[]{"note"})),who,text},
+  new CommandParameter[]{CommandParameter.newEnum("動作",unique(new String[]{"legacy"}))},
+  new CommandParameter[]{CommandParameter.newEnum("動作",unique(new String[]{"legacy"})),CommandParameter.newEnum("列表",unique(new String[]{"list"}))},
+  new CommandParameter[]{CommandParameter.newEnum("動作",unique(new String[]{"legacy"})),CommandParameter.newEnum("確認",unique(new String[]{"confirm"})),CommandParameter.newType("舊名稱",CommandParamType.STRING),who},
+  new CommandParameter[]{CommandParameter.newEnum("動作",unique(new String[]{"legacy"})),CommandParameter.newEnum("核准",unique(new String[]{"approve"})),CommandParameter.newType("舊名稱",CommandParamType.STRING),who},
+  new CommandParameter[]{CommandParameter.newEnum("動作",unique(new String[]{"legacy"})),CommandParameter.newEnum("取消",unique(new String[]{"cancel"})),CommandParameter.newType("舊名稱",CommandParamType.STRING)},
+  new CommandParameter[]{CommandParameter.newEnum("動作",unique(new String[]{"admin"}))},
   new CommandParameter[]{who},
-  new CommandParameter[]{CommandParameter.newEnum("動作",new String[]{"plan"}),CommandParameter.newEnum("Plan動作",new String[]{"status"})},
-  new CommandParameter[]{CommandParameter.newEnum("動作",new String[]{"plan"}),CommandParameter.newEnum("Plan動作",new String[]{"mode"}),CommandParameter.newEnum("模式",new String[]{"auto","enable","disable"})},
-  new CommandParameter[]{CommandParameter.newEnum("動作",new String[]{"plan"}),CommandParameter.newEnum("Plan動作",new String[]{"fields"}),CommandParameter.newEnum("欄位",new String[]{"all","none","exists","title","count"})});
+  new CommandParameter[]{CommandParameter.newEnum("動作",unique(new String[]{"plan"})),CommandParameter.newEnum("Plan動作",unique(new String[]{"status"}))},
+  new CommandParameter[]{CommandParameter.newEnum("動作",unique(new String[]{"plan"})),CommandParameter.newEnum("Plan動作",unique(new String[]{"mode"})),CommandParameter.newEnum("模式",unique(new String[]{"auto","enable","disable"}))},
+  new CommandParameter[]{CommandParameter.newEnum("動作",unique(new String[]{"plan"})),CommandParameter.newEnum("Plan動作",unique(new String[]{"fields"})),CommandParameter.newEnum("欄位",unique(new String[]{"all","none","exists","title","count"}))});
   DisplayLink.register(this,getConfig().getString("nametag.title-suffix","§6-"));
-  messages=new Messages(getClass().getClassLoader(),getDataFolder().toPath(),getConfig().getString("language","zh-TW"),line->getLogger().warning(line));Texts.use(messages);try{Backend backend=Backend.valueOf(getConfig().getString("storage.backend","sqlite").toUpperCase(java.util.Locale.ROOT));var active=localPath(getConfig().getString("storage.active-directory","storage"));profiles=ProfileRepository.open(new StoreConfig(backend,active,1),getConfig().getInt("storage.queue-capacity",128));getLogger().info(messages.text("log.ready",profiles.snapshot().size()));workers.add(offline().fillMissing());startLegacy(backend);getServer().getPluginManager().registerEvents(this,this);refreshPlan();}catch(Exception e){getLogger().error(messages.text("log.storageInitFailed"),e);getServer().getPluginManager().disablePlugin(this);}}
+  Texts.use(messages);try{Backend backend=Backend.valueOf(getConfig().getString("storage.backend","sqlite").toUpperCase(java.util.Locale.ROOT));var active=localPath(getConfig().getString("storage.active-directory","storage"));profiles=ProfileRepository.open(new StoreConfig(backend,active,1),getConfig().getInt("storage.queue-capacity",128));getLogger().info(messages.text("log.ready",profiles.snapshot().size()));workers.add(offline().fillMissing());startLegacy(backend);getServer().getPluginManager().registerEvents(this,this);refreshPlan();}catch(Exception e){getLogger().error(messages.text("log.storageInitFailed"),e);getServer().getPluginManager().disablePlugin(this);}}
  private void startLegacy(Backend backend)throws Exception {
   book=dev.toka.profiles.legacy.LegacyBook.open(new StoreConfig(backend,localPath("legacy"),1));
   book.listen(this::announceLegacy);
@@ -215,4 +217,20 @@ public final class Main extends PluginBase implements cn.nukkit.event.Listener {
  @cn.nukkit.event.EventHandler public void planEnable(cn.nukkit.event.plugin.PluginEnableEvent e){if("Plan".equals(e.getPlugin().getName()))refreshPlan();}
  @cn.nukkit.event.EventHandler public void planDisable(cn.nukkit.event.plugin.PluginDisableEvent e){if("Plan".equals(e.getPlugin().getName()))closePlan();} public String planStatusJson(){return planControl.statusJson();}
  public boolean configurePlan(String mode,String[] fields){return planControl.configure(mode,fields);}
+
+    /** Commands are registered here, not in plugin.yml, so that their texts come from the language files. */
+    private void registerCommand(String name, String permission, String description, String usage, String... aliases) {
+        if (getCommand(name) != null) return;
+        var command = new cn.nukkit.command.PluginCommand<>(name, this);
+        command.setDescription(description);
+        command.setUsage(usage);
+        if (permission != null) command.setPermission(permission);
+        if (aliases.length > 0) command.setAliases(aliases);
+        getServer().getCommandMap().register(getDescription().getName(), command);
+    }
+
+    /** The client merges enums by name, so the name is made from the values. */
+    private static cn.nukkit.command.data.CommandEnum unique(String... values) {
+        return new cn.nukkit.command.data.CommandEnum("toka_" + String.join("_", values), values);
+    }
 }

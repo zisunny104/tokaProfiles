@@ -389,3 +389,7 @@ plan:
   ready: '§bPlan 玩家資訊整合已啟用'
   unsupported: '§ePlan 缺少 DataExtension Builder API，已略過玩家資訊整合'
   unavailable: '§ePlan 玩家資訊整合暫時不可用：§a${0}'
+registration:
+  profile:
+    description: "玩家資料與城市通入口；管理員另有 title、note、legacy、admin、plan"
+    usage: "/profile [help [頁] | mytitle [稱號|clear] | title <玩家> [稱號|clear] | note <玩家> [文字|clear] | legacy [list|confirm <舊名稱> <玩家>] | admin | plan <status|mode|fields> | <玩家>]"
