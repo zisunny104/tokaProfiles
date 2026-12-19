@@ -33,7 +33,9 @@ final class Forms implements Listener {
     private final Map<UUID, Pending> pending = new ConcurrentHashMap<>();
 
     private void show(Player player, FormWindow window, Consumer<PlayerFormRespondedEvent> handler) {
-        pending.put(player.getUniqueId(), new Pending(player.showFormWindow(window), handler));
+        int id = player.showFormWindow(window);
+        if (id < 0) return;
+        pending.put(player.getUniqueId(), new Pending(id, handler));
     }
 
     void menu(Player player, String title, String body, List<Item> items) {

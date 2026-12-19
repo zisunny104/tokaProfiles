@@ -45,6 +45,12 @@ final class AdminWindows {
         return player.hasPermission(NOTE) || player.hasPermission(LEGACY) || !Entries.shown(Entries.ADMIN, player).isEmpty();
     }
 
+    private boolean require(Player player, String permission) {
+        if (player.hasPermission(permission)) return true;
+        player.sendMessage(t("err.noNotePermission"));
+        return false;
+    }
+
     void open(Player player) {
         if (!allowed(player)) { player.sendMessage(t("err.noNotePermission")); return; }
         List<Forms.Item> items = new ArrayList<>();
@@ -109,6 +115,7 @@ final class AdminWindows {
     }
 
     private void notes(Player player, UUID id, String error) {
+        if (!require(player, NOTE)) return;
         Profile profile = plugin.profiles().find(id).orElse(null);
         if (profile == null) { player.sendMessage(t("err.legacy.noPlayer")); return; }
         String note = profile.preferences().getOrDefault("note", "");
@@ -120,6 +127,7 @@ final class AdminWindows {
         form.addElement(new ElementInput(t("ui.admin.notes.add"), t("ui.admin.notes.addHint"), ""));
         form.addElement(new ElementToggle(t("ui.admin.notes.clear"), false));
         forms.custom(player, form, response -> {
+            if (!require(player, NOTE)) return;
             String line = Forms.input(response, 4).replace("\n", " ");
             boolean clear = Boolean.TRUE.equals(response.getToggleResponse(5));
             if (clear) {
@@ -136,7 +144,14 @@ final class AdminWindows {
     }
 
     private void saveNote(Player player, Profile profile, String text) {
-        plugin.profiles().put(profile.withPreference("note", text)).whenComplete((done, failure) -> plugin.getServer().getScheduler().scheduleTask(plugin, () -> {
+        if (!require(player, NOTE)) return;
+        Profile current = plugin.profiles().find(profile.uuid()).orElse(null);
+        if (current == null) return;
+        if (!current.preferences().getOrDefault("note", "").equals(profile.preferences().getOrDefault("note", ""))) {
+            notes(player, profile.uuid());
+            return;
+        }
+        plugin.profiles().updateNote(profile.uuid(), profile.preferences().getOrDefault("note", ""), text).whenComplete((done, failure) -> plugin.getServer().getScheduler().scheduleTask(plugin, () -> {
             player.sendMessage(failure == null ? t(text.isEmpty() ? "note.cleared" : "note.saved", profile.name()) : t("err.title.notSaved", failure.getClass().getSimpleName()));
             if (player.isOnline()) notes(player, profile.uuid());
         }));
@@ -145,6 +160,7 @@ final class AdminWindows {
     // ---- old names ------------------------------------------------------------------------------------------------------
 
     private void legacySearch(Player player, String query) {
+        if (!require(player, LEGACY)) return;
         if (plugin.book() == null) { player.sendMessage(t("err.profilesNotReady")); return; }
         FormWindowCustom form = new FormWindowCustom(t("ui.admin.legacy.title"));
         form.addElement(new ElementHeader(t("ui.admin.legacy.title")));
@@ -154,6 +170,7 @@ final class AdminWindows {
     }
 
     private void legacyList(Player player, String query) {
+        if (!require(player, LEGACY)) return;
         String needle = query.toLowerCase(Locale.ROOT);
         List<LegacyRecord> waiting = plugin.book().waiting().stream().filter(r -> r.name().toLowerCase(Locale.ROOT).contains(needle)).toList();
         List<Forms.Item> items = new ArrayList<>();
@@ -166,6 +183,7 @@ final class AdminWindows {
     }
 
     private void legacyDetail(Player player, String name, String query) {
+        if (!require(player, LEGACY)) return;
         Optional<LegacyRecord> found = plugin.book().find(name);
         if (found.isEmpty()) { legacyList(player, query); return; }
         LegacyRecord record = found.get();
@@ -185,11 +203,17 @@ final class AdminWindows {
     }
 
     private void legacyAsk(Player player, String name, UUID account, String query) {
+        if (!require(player, LEGACY)) return;
         forms.confirm(player, t("ui.admin.legacy.askTitle"), t("ui.admin.legacy.ask", name, who(account), account), t("ui.admin.accept"), t("ui.cancel"),
-                p -> plugin.inheritance().confirm(name, account, plugin.getConfig().getDouble("legacy.confirm-hours", 48)).whenComplete((message, failure) -> plugin.getServer().getScheduler().scheduleTask(plugin, () -> {
+                p -> confirmLegacy(p, name, account, query), p -> legacyDetail(p, name, query));
+    }
+
+    private void confirmLegacy(Player p, String name, UUID account, String query) {
+        if (!require(p, LEGACY)) return;
+        plugin.inheritance().confirm(name, account, plugin.getConfig().getDouble("legacy.confirm-hours", 48)).whenComplete((message, failure) -> plugin.getServer().getScheduler().scheduleTask(plugin, () -> {
                     p.sendMessage(failure == null ? message : t("err.title.notSaved", failure.getClass().getSimpleName()));
                     if (p.isOnline()) legacyList(p, query);
-                })), p -> legacyDetail(p, name, query));
+                }));
     }
 
     private String who(UUID id) {

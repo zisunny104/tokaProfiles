@@ -44,8 +44,15 @@ final class Overview {
 
     // ---- the overview --------------------------------------------------------------------------------------------
 
+    private boolean allowed(Player viewer, UUID target) {
+        if (viewer.getUniqueId().equals(target) || viewer.hasPermission(AdminWindows.NOTE)) return true;
+        viewer.sendMessage(t("err.noNotePermission"));
+        return false;
+    }
+
     /** @param back what the back button does; null for a plain close */
     void open(Player viewer, UUID target, Consumer<Player> back) {
+        if (!allowed(viewer, target)) return;
         Optional<Profile> found;
         try { found = plugin.profiles().find(target); }
         catch (IllegalStateException notReady) { viewer.sendMessage(t("err.profilesNotReady")); return; }
@@ -57,6 +64,7 @@ final class Overview {
     }
 
     private void show(Player viewer, Profile profile, Optional<JsonObject> checkIn, Consumer<Player> back) {
+        if (!allowed(viewer, profile.uuid())) return;
         UUID id = profile.uuid();
         boolean self = viewer.getUniqueId().equals(id);
         List<String> lines = new ArrayList<>();
@@ -137,6 +145,7 @@ final class Overview {
     // ---- statistics ----------------------------------------------------------------------------------------------
 
     private void stats(Player viewer, Profile profile, int days, Consumer<Player> back) {
+        if (!allowed(viewer, profile.uuid())) return;
         UUID id = profile.uuid();
         links.checkIn(id).thenAccept(checkIn -> plugin.getServer().getScheduler().scheduleTask(plugin, () -> {
             if (viewer.isOnline()) showStats(viewer, profile, checkIn, days, back);
@@ -144,6 +153,7 @@ final class Overview {
     }
 
     private void showStats(Player viewer, Profile profile, Optional<JsonObject> checkIn, int days, Consumer<Player> back) {
+        if (!allowed(viewer, profile.uuid())) return;
         UUID id = profile.uuid();
         List<String> lines = new ArrayList<>();
         checkIn.ifPresent(json -> {
