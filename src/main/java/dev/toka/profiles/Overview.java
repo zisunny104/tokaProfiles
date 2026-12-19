@@ -23,8 +23,7 @@ import java.util.function.Consumer;
  */
 final class Overview {
     private static final DateTimeFormatter TIME = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
-    private static final String ICON_TITLE = "textures/items/name_tag", ICON_STATS = "textures/items/book_writable", ICON_WALLET = "textures/items/gold_ingot",
-            ICON_LAND = "textures/items/map_filled", ICON_CHECKIN = "textures/items/clock_item", ICON_BACK = "textures/ui/arrow_left";
+    private static final String ICON_TITLE = "textures/items/name_tag", ICON_STATS = "textures/items/book_writable", ICON_BACK = "textures/ui/arrow_left";
 
     private final Main plugin;
     private final Forms forms;
@@ -45,8 +44,8 @@ final class Overview {
     // ---- the overview --------------------------------------------------------------------------------------------
 
     private boolean allowed(Player viewer, UUID target) {
-        if (viewer.getUniqueId().equals(target) || viewer.hasPermission(AdminWindows.NOTE)) return true;
-        viewer.sendMessage(t("err.noNotePermission"));
+        if (viewer.hasPermission(AdminWindows.NOTE) || viewer.getUniqueId().equals(target) && viewer.hasPermission("tokaProfiles.self")) return true;
+        viewer.sendMessage(t(viewer.getUniqueId().equals(target) ? "ui.noPermission" : "err.noNotePermission"));
         return false;
     }
 
@@ -115,9 +114,19 @@ final class Overview {
         if (self && viewer.hasPermission("tokaProfiles.title.self")) items.add(Forms.Item.of(t("ui.overview.btn.title"), ICON_TITLE, p -> plugin.cityPass().editTitle(p)));
         items.add(Forms.Item.of(t("ui.overview.btn.stats"), ICON_STATS, p -> stats(p, profile, 7, back)));
         if (self) {
-            items.add(Forms.Item.of(t("ui.overview.btn.wallet"), ICON_WALLET, p -> plugin.getServer().dispatchCommand(p, "balance")));
-            items.add(Forms.Item.of(t("ui.overview.btn.land"), ICON_LAND, p -> plugin.getServer().dispatchCommand(p, "land menu")));
-            items.add(Forms.Item.of(t("ui.overview.btn.checkin"), ICON_CHECKIN, p -> plugin.getServer().dispatchCommand(p, "reward status")));
+            for (var entry : Entries.shown(Entries.PLAYER, viewer)) {
+                String key = switch (entry.plugin()) {
+                    case "tokaEconomy" -> "ui.overview.btn.wallet";
+                    case "tokaLand" -> "ui.overview.btn.land";
+                    case "tokaRewards" -> "ui.overview.btn.checkin";
+                    default -> null;
+                };
+                if (key != null) items.add(Forms.Item.of(t(key), entry.icon(), p -> {
+                    if (!allowed(p, profile.uuid())) return;
+                    if (!Entries.shown(Entries.PLAYER, p).contains(entry)) { p.sendMessage(t("ui.entryUnavailable")); return; }
+                    plugin.getServer().dispatchCommand(p, entry.plugin().equals("tokaRewards") ? "reward status" : entry.command());
+                }));
+            }
         }
         items.add(Forms.Item.of(t("ui.back"), ICON_BACK, back == null ? p -> { } : back));
         forms.menu(viewer, self ? t("ui.overview.heading") : t("ui.overview.headingOf", profile.name()), String.join("\n", lines), items);

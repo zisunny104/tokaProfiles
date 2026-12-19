@@ -51,6 +51,22 @@ final class Forms implements Listener {
         });
     }
 
+    void paged(Player player, String title, String body, List<Item> items, int page, Item back, String previous, String next) {
+        paged(player, title, body, items, page, back, previous, next, p -> true);
+    }
+
+    void paged(Player player, String title, String body, List<Item> items, int page, Item back, String previous, String next, java.util.function.Predicate<Player> allowed) {
+        if (!allowed.test(player)) return;
+        int pages = Math.max(1, (items.size() + 7) / 8);
+        int current = Math.max(0, Math.min(page, pages - 1));
+        var shown = new java.util.ArrayList<Item>();
+        shown.add(back);
+        shown.addAll(items.subList(current * 8, Math.min(items.size(), (current + 1) * 8)));
+        if (current > 0) shown.add(Item.of(previous, "textures/ui/arrow_left", p -> paged(p, title, body, items, current - 1, back, previous, next, allowed)));
+        if (current + 1 < pages) shown.add(Item.of(next, "textures/ui/arrow_right", p -> paged(p, title, body, items, current + 1, back, previous, next, allowed)));
+        menu(player, pages > 1 ? title + " (" + (current + 1) + "/" + pages + ")" : title, body, shown);
+    }
+
     /** @param closed called when the player closes the form without answering */
     void custom(Player player, FormWindowCustom form, Consumer<FormResponseCustom> submitted, Consumer<Player> closed) {
         show(player, form, event -> {

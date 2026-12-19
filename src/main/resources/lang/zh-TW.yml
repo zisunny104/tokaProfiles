@@ -109,6 +109,10 @@ err:
 
 # ───────────────────────── 表單與命令列提示（ui） ─────────────────────────
 ui:
+  noPermission: "你沒有權限使用此功能。"
+  entryUnavailable: "此功能目前無法使用，請重新開啟選單。"
+  previousPage: "上一頁"
+  nextPage: "下一頁"
   back: "返回"
   cancel: "§c取消"
   # 命令列匯出工具要求輸入資料庫密碼時的提示
@@ -170,13 +174,20 @@ ui:
     range: "改看近 ${0} 天"
   admin:
     title: "管理"
+    groups:
+      PEOPLE: "玩家資料"
+      WORLD: "世界與保護"
+      ECONOMY: "經濟與獎勵"
+      DISPLAY: "公告與看板"
+      SERVER: "伺服器管理"
+    btnServer: "伺服器管理"
     btnNotes: "備註"
     btnOverview: "玩家總覽"
     btnLegacy: "舊名稱"
     btnAnnounce: "公告管理"
     btnRegions: "區域管理"
     btnProtect: "保護管理"
-    btnFacility: "腳下設施"
+    btnLand: "領地與設施"
     btnSigns: "告示牌管理"
     btnBoards: "跑馬燈看板"
     btnEconomy: "經濟管理"
@@ -288,16 +299,16 @@ citypass:
   none: "無"
   main:
     title: "城市通"
-    teleport: "傳送系統"
-    wallet: "經濟系統"
+    teleport: "傳送"
+    wallet: "錢包"
     shop: "商店"
-    land: "領地管理"
+    land: "我的領地"
     profile: "個人總覽"
-    status: "伺服狀態"
-    signs: "告示牌"
+    status: "伺服器狀態"
+    signs: "告示牌教學"
     rewards: "獎勵"
     discord: "Discord"
-    help: "幫助頁面"
+    help: "使用說明"
     admin: "管理"
   titleEdit:
     title: "修改稱號"
@@ -317,30 +328,23 @@ citypass:
     teleport:
       label: "傳送"
       title: "傳送"
-      body: "/portal 開傳送選單：重生點、各城市、傳送點和你的住家。
-剛進服的話，從重生點旁邊的傳送區出發最快。
-/spawn 可以隨時回到重生點。"
+      body: "/portal 開啟公共地點與玩家傳送選單；/spawn 前往已設定的重生點。\n/tph 開啟住家清單。可用功能依伺服器設定與權限顯示。"
     land:
       label: "領地"
       title: "領地"
-      body: "/land menu 開領地視窗，可以管理領地或傳送回去；/land 看說明，/tpl 看領地傳送列表。
-買領地：用木鋤破壞與點擊選出兩個對角，再輸入 /land set <領地名稱>。在自己的城市買有優惠。"
+      body: "/land menu 管理自己的領地、租賃與拍賣；已設定傳送點的領地可從清單前往。\n選區與購買方式請見 /land help。管理員可從領地視窗進入設施管理。"
     wallet:
       label: "錢包"
       title: "錢包"
-      body: "/balance 看餘額、轉帳與兌換；/pay <玩家> <金額> 直接轉帳。
-銀幣是主要貨幣，金幣來自贊助和活動。"
+      body: "/balance 查看餘額、轉帳與兌換；/pay <玩家> <金額> 轉帳。\n可用貨幣、手續費與匯率依伺服器設定。"
     shop:
       label: "商店"
       title: "商店"
-      body: "/shop 開商店視窗：類別、區段、品項，款式一次選好，買賣前會先看到合計與消費稅。
-商店的告示牌每次買賣一整組，不另收稅。"
+      body: "/shop 開啟商店，選擇商品與數量後確認交易。\n可買賣的品項、價格與費用以交易視窗顯示為準。"
     profile:
       label: "個人與 Discord"
       title: "個人與 Discord"
-      body: "城市通的「個人總覽」可以看到名稱、稱號、戶籍、身分、錢包、簽到與領地，稱號可以自己改。
-歡迎加入我們的 Discord；綁定後能在 Discord 與遊戲裡互通聊天、用指令。
-綁定：遊戲輸入 /discord link 取得代碼，再到 Discord 輸入 /link code:代碼。"
+      body: "個人總覽顯示玩家資料；稱號與整合資訊依權限及已啟用的插件提供。\nDiscord 功能啟用時，可輸入 /discord 查看綁定方式。"
     rules:
       label: "遊玩公約"
       title: "遊玩公約"

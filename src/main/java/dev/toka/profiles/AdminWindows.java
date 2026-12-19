@@ -23,7 +23,7 @@ import java.util.function.Consumer;
 /** The admin window of the city pass: notes of players and the old names that wait for a decision. Only for people with the permissions. */
 final class AdminWindows {
     static final String NOTE = "tokaProfiles.note", LEGACY = "tokaProfiles.legacy";
-    private static final int NOTE_LIMIT = 1000, LEGACY_SHOWN = 30;
+    private static final int NOTE_LIMIT = 1000;
     private static final String ICON_NOTE = "textures/items/book_writable", ICON_LEGACY = "textures/items/name_tag", ICON_PLAYER = "textures/items/spyglass",
             ICON_BACK = "textures/ui/arrow_left";
 
@@ -47,22 +47,43 @@ final class AdminWindows {
 
     private boolean require(Player player, String permission) {
         if (player.hasPermission(permission)) return true;
-        player.sendMessage(t("err.noNotePermission"));
+        player.sendMessage(t(permission.equals(LEGACY) ? "err.noLegacyPermission" : "err.noNotePermission"));
         return false;
     }
 
     void open(Player player) {
-        if (!allowed(player)) { player.sendMessage(t("err.noNotePermission")); return; }
+        if (!allowed(player)) { player.sendMessage(t("ui.noPermission")); return; }
         List<Forms.Item> items = new ArrayList<>();
         items.add(Forms.Item.of(t("ui.back"), ICON_BACK, p -> plugin.cityPass().menu(p)));
+        if (player.hasPermission(NOTE) || player.hasPermission(LEGACY))
+            items.add(Forms.Item.of(t("ui.admin.groups.PEOPLE"), ICON_PLAYER, this::people));
+        for (var group : Entries.Group.values())
+            if (!Entries.shown(group, player).isEmpty())
+                items.add(Forms.Item.of(t("ui.admin.groups." + group.name()), ICON_NOTE, p -> group(p, group)));
+        forms.menu(player, t("ui.admin.title"), "", items);
+    }
+
+    private void group(Player player, Entries.Group group) {
+        List<Forms.Item> items = new ArrayList<>();
+        items.add(Forms.Item.of(t("ui.back"), ICON_BACK, this::open));
+        for (var entry : Entries.shown(group, player))
+            items.add(Forms.Item.of(t(entry.key()), entry.icon(), p -> {
+                if (!Entries.shown(group, p).contains(entry)) { p.sendMessage(t("ui.entryUnavailable")); return; }
+                plugin.getServer().dispatchCommand(p, entry.command());
+            }));
+        forms.menu(player, t("ui.admin.groups." + group.name()), "", items);
+    }
+
+    private void people(Player player) {
+        if (!player.hasPermission(NOTE) && !player.hasPermission(LEGACY)) { player.sendMessage(t("ui.noPermission")); return; }
+        List<Forms.Item> items = new ArrayList<>();
+        items.add(Forms.Item.of(t("ui.back"), ICON_BACK, this::open));
         if (player.hasPermission(NOTE)) {
-            items.add(Forms.Item.of(t("ui.admin.btnNotes"), ICON_NOTE, p -> pick(p, "", null, this::notes, this::open)));
-            items.add(Forms.Item.of(t("ui.admin.btnOverview"), ICON_PLAYER, p -> pick(p, "", null, (q, id) -> overview.open(q, id, this::open), this::open)));
+            items.add(Forms.Item.of(t("ui.admin.btnNotes"), ICON_NOTE, p -> pick(p, "", null, this::notes, this::people)));
+            items.add(Forms.Item.of(t("ui.admin.btnOverview"), ICON_PLAYER, p -> pick(p, "", null, (q, id) -> overview.open(q, id, this::people), this::people)));
         }
         if (player.hasPermission(LEGACY)) items.add(Forms.Item.of(t("ui.admin.btnLegacy"), ICON_LEGACY, p -> legacySearch(p, "")));
-        for (var entry : Entries.shown(Entries.ADMIN, player))
-            items.add(Forms.Item.of(t(entry.key()), entry.icon(), p -> plugin.getServer().dispatchCommand(p, entry.command())));
-        forms.menu(player, t("ui.admin.title"), "", items);
+        forms.menu(player, t("ui.admin.groups.PEOPLE"), "", items);
     }
 
     // ---- choosing a player -----------------------------------------------------------------------------------------
@@ -169,23 +190,26 @@ final class AdminWindows {
         forms.custom(player, form, response -> legacyList(player, Forms.input(response, 2)), this::open);
     }
 
-    private void legacyList(Player player, String query) {
+    private void legacyList(Player player, String query) { legacyList(player, query, 0); }
+
+    private void legacyList(Player player, String query, int page) {
         if (!require(player, LEGACY)) return;
         String needle = query.toLowerCase(Locale.ROOT);
         List<LegacyRecord> waiting = plugin.book().waiting().stream().filter(r -> r.name().toLowerCase(Locale.ROOT).contains(needle)).toList();
         List<Forms.Item> items = new ArrayList<>();
-        items.add(Forms.Item.of(t("ui.back"), ICON_BACK, p -> legacySearch(p, query)));
-        for (LegacyRecord record : waiting.stream().limit(LEGACY_SHOWN).toList()) {
-            items.add(Forms.Item.of(t("ui.admin.legacy.item", record.name(), record.disputed().size()), ICON_LEGACY, p -> legacyDetail(p, record.name(), query)));
+
+        for (LegacyRecord record : waiting) {
+            items.add(Forms.Item.of(t("ui.admin.legacy.item", record.name(), record.disputed().size()), ICON_LEGACY, p -> legacyDetail(p, record.name(), query, page)));
         }
-        String body = waiting.isEmpty() ? t("ui.admin.legacy.none") : waiting.size() > LEGACY_SHOWN ? t("ui.admin.legacy.more", waiting.size(), LEGACY_SHOWN) : "";
-        forms.menu(player, t("ui.admin.legacy.list"), body, items);
+        String body = waiting.isEmpty() ? t("ui.admin.legacy.none") : "";
+        forms.paged(player, t("ui.admin.legacy.list"), body, items, page,
+                Forms.Item.of(t("ui.back"), ICON_BACK, p -> legacySearch(p, query)), t("ui.previousPage"), t("ui.nextPage"), p -> require(p, LEGACY));
     }
 
-    private void legacyDetail(Player player, String name, String query) {
+    private void legacyDetail(Player player, String name, String query, int page) {
         if (!require(player, LEGACY)) return;
         Optional<LegacyRecord> found = plugin.book().find(name);
-        if (found.isEmpty()) { legacyList(player, query); return; }
+        if (found.isEmpty()) { legacyList(player, query, page); return; }
         LegacyRecord record = found.get();
         List<String> lines = new ArrayList<>();
         lines.add(t("ui.admin.legacy.name", record.name()));
@@ -194,25 +218,25 @@ final class AdminWindows {
         lines.add(t("ui.admin.legacy.oldTitle", blank(record.title())));
         lines.add(t("ui.admin.legacy.owner", record.uuid() == null ? t("ui.overview.none") : who(record.uuid())));
         List<Forms.Item> items = new ArrayList<>();
-        items.add(Forms.Item.of(t("ui.back"), ICON_BACK, p -> legacyList(p, query)));
+        items.add(Forms.Item.of(t("ui.back"), ICON_BACK, p -> legacyList(p, query, page)));
         for (UUID candidate : record.disputed()) {
-            items.add(Forms.Item.of(t("ui.admin.legacy.confirm", who(candidate)), ICON_PLAYER, p -> legacyAsk(p, record.name(), candidate, query)));
+            items.add(Forms.Item.of(t("ui.admin.legacy.confirm", who(candidate)), ICON_PLAYER, p -> legacyAsk(p, record.name(), candidate, query, page)));
         }
-        items.add(Forms.Item.of(t("ui.admin.legacy.other"), ICON_PLAYER, p -> pick(p, "", null, (q, id) -> legacyAsk(q, record.name(), id, query), q -> legacyDetail(q, name, query))));
+        items.add(Forms.Item.of(t("ui.admin.legacy.other"), ICON_PLAYER, p -> pick(p, "", null, (q, id) -> legacyAsk(q, record.name(), id, query, page), q -> legacyDetail(q, name, query, page))));
         forms.menu(player, t("ui.admin.legacy.detail", record.name()), String.join("\n", lines), items);
     }
 
-    private void legacyAsk(Player player, String name, UUID account, String query) {
+    private void legacyAsk(Player player, String name, UUID account, String query, int page) {
         if (!require(player, LEGACY)) return;
         forms.confirm(player, t("ui.admin.legacy.askTitle"), t("ui.admin.legacy.ask", name, who(account), account), t("ui.admin.accept"), t("ui.cancel"),
-                p -> confirmLegacy(p, name, account, query), p -> legacyDetail(p, name, query));
+                p -> confirmLegacy(p, name, account, query, page), p -> legacyDetail(p, name, query, page));
     }
 
-    private void confirmLegacy(Player p, String name, UUID account, String query) {
+    private void confirmLegacy(Player p, String name, UUID account, String query, int page) {
         if (!require(p, LEGACY)) return;
         plugin.inheritance().confirm(name, account, plugin.getConfig().getDouble("legacy.confirm-hours", 48)).whenComplete((message, failure) -> plugin.getServer().getScheduler().scheduleTask(plugin, () -> {
                     p.sendMessage(failure == null ? message : t("err.title.notSaved", failure.getClass().getSimpleName()));
-                    if (p.isOnline()) legacyList(p, query);
+                    if (p.isOnline()) legacyList(p, query, page);
                 }));
     }
 

@@ -65,6 +65,7 @@ final class CityPass implements Listener {
 
     /** Gives the pass when the player has none, in the old hotbar slot if it is free, else in the first free one. */
     void ensureItem(Player player) {
+        if (!player.hasPermission("tokaProfiles.self")) return;
         for (Item existing : player.getInventory().getContents().values()) if (isPass(existing)) return;
         for (Item existing : player.getInventory().getArmorContents()) if (isPass(existing)) return;
         for (Item existing : player.getOffhandInventory().getContents().values()) if (isPass(existing)) return;
@@ -125,24 +126,32 @@ final class CityPass implements Listener {
             ICON_HELP = "textures/items/book_written", ICON_ADMIN = "textures/items/diamond", ICON_CLOSE = "textures/ui/cancel", ICON_BACK = "textures/ui/arrow_left",
             ICON_TITLE = "textures/items/name_tag";
 
-    private Forms.Item command(String label, String icon, String command) {
-        return Forms.Item.of(label, icon, p -> plugin.getServer().dispatchCommand(p, command));
-    }
-
     private Forms.Item back(Consumer<Player> target) { return Forms.Item.of(text("citypass.back"), ICON_BACK, target); }
 
+    private boolean allowed(Player player) {
+        if (player.hasPermission("tokaProfiles.self")) return true;
+        player.sendMessage(text("ui.noPermission"));
+        return false;
+    }
+
     void menu(Player player) {
+        if (!allowed(player)) return;
         var items = new ArrayList<Forms.Item>();
-        for (var entry : Entries.shown(Entries.PLAYER, player)) items.add(command(text(entry.key()), entry.icon(), entry.command()));
+        for (var entry : Entries.shown(Entries.PLAYER, player)) items.add(Forms.Item.of(text(entry.key()), entry.icon(), p -> {
+            if (!Entries.shown(Entries.PLAYER, p).contains(entry)) { p.sendMessage(text("ui.entryUnavailable")); return; }
+            plugin.getServer().dispatchCommand(p, entry.command());
+        }));
         items.add(Forms.Item.of(text("citypass.main.profile"), ICON_PROFILE, p -> overview.open(p, p.getUniqueId(), this::menu)));
         items.add(Forms.Item.of(text("citypass.main.status"), ICON_STATUS, this::status));
         items.add(Forms.Item.of(text("citypass.main.help"), ICON_HELP, this::help));
         if (AdminWindows.allowed(player)) items.add(Forms.Item.of(text("citypass.main.admin"), ICON_ADMIN, admin::open));
-        items.add(Forms.Item.of(text("citypass.close"), ICON_CLOSE, p -> { }));
-        forms.menu(player, text("citypass.main.title"), "", items);
+
+        forms.paged(player, text("citypass.main.title"), "", items, 0,
+                Forms.Item.of(text("citypass.close"), ICON_CLOSE, p -> {}), text("ui.previousPage"), text("ui.nextPage"), this::allowed);
     }
 
     private void status(Player player) {
+        if (!allowed(player)) return;
         var server = plugin.getServer();
         Runtime runtime = Runtime.getRuntime();
         long used = (runtime.totalMemory() - runtime.freeMemory()) >> 20, max = runtime.maxMemory() >> 20;
@@ -161,10 +170,13 @@ final class CityPass implements Listener {
             case "shop" -> "tokaShop";
             default -> null;
         };
-        return needed == null || plugin.getServer().getPluginManager().getPlugin(needed) != null;
+        if (needed == null) return true;
+        var found = plugin.getServer().getPluginManager().getPlugin(needed);
+        return found != null && found.isEnabled();
     }
 
     private void help(Player player) {
+        if (!allowed(player)) return;
         var items = new ArrayList<Forms.Item>();
         items.add(back(this::menu));
         for (String section : SECTIONS) if (installed(section)) items.add(Forms.Item.of(text("citypass.help." + section + ".label"), ICON_HELP, p -> helpSection(p, section)));
@@ -172,11 +184,13 @@ final class CityPass implements Listener {
     }
 
     private void helpSection(Player player, String section) {
+        if (!allowed(player)) return;
         forms.menu(player, text("citypass.help." + section + ".title"), text("citypass.help." + section + ".body"), List.of(back(this::help)));
     }
 
     /** The title form: the current title, the limit, the new title and a switch that clears it. Both ways go through /profile mytitle. */
     void editTitle(Player player) {
+        if (!player.hasPermission(dev.toka.profiles.command.SelfTitle.PERMISSION)) { player.sendMessage(text("err.noTitlePermission")); return; }
         int limit = plugin.getConfig().getInt("title.self.max-length", 16);
         String current = plugin.profiles().find(player.getUniqueId()).map(p -> p.title()).orElse("");
         var form = new FormWindowCustom(text("citypass.titleEdit.title"));
