@@ -29,7 +29,7 @@ help:
   footer: "§7第 §a${0}§7/§a${1}§7 頁，用 §e/profile help <頁碼>§7 換頁"
   profiles:
     - "*|§6=== §f§ltokaProfiles 說明§r §6=== §7（<必填>、[選填]）"
-    - "*|§e/profile §7- §b開啟城市通（個人總覽、傳送、錢包、領地），限遊戲內玩家"
+    - "*|§e/profile menu §7- §b開啟城市通（個人總覽、傳送、錢包、領地），限遊戲內玩家"
     - "*|§e/profile help [頁] §7- §b顯示此說明"
     - "self|§b自己的稱號（需要 tokaProfiles.title.self）："
     - "collection|§e/profile collection、select <ID|none> §7- §b查看收藏、選用或卸下稱號"
@@ -265,7 +265,7 @@ welcome:
 §b重生點§r：旁邊的傳送區可以直接去各處，身上的城市通（指南針）也能開傳送選單。
 §b資源區§r：想挖礦、砍樹、蒐集材料就來這裡，全服只有這裡可以採集。
 §b城市§r：你一進來就被分配了一座城市，在自己的城市買領地有優惠喔。
-§b商店§r：把採來的東西賣掉賺銀幣，也可以買需要的東西，輸入 /shop 就能開商店。
+§b商店§r：把採來的東西賣掉賺銀幣，也可以買需要的東西，輸入 /shop menu 就能開商店。
 
 §e>>錢與領地§r
 銀幣是主要貨幣，金幣來自贊助和活動。要蓋房子先買領地：用木鋤破壞與點擊選出對角，再輸入 /land set <領地名稱>，/land tpl 設傳送點。
@@ -329,7 +329,7 @@ citypass:
     teleport:
       label: "傳送"
       title: "傳送"
-      body: "/portal 開啟公共地點與玩家傳送選單；/spawn 前往已設定的重生點。\n/tph 開啟住家清單。可用功能依伺服器設定與權限顯示。"
+      body: "/portal menu 開啟公共地點與玩家傳送選單；/spawn 前往已設定的重生點。\n/tph 開啟住家清單。可用功能依伺服器設定與權限顯示。"
     land:
       label: "領地"
       title: "領地"
@@ -341,11 +341,11 @@ citypass:
     shop:
       label: "商店"
       title: "商店"
-      body: "/shop 開啟商店，選擇商品與數量後確認交易。\n可買賣的品項、價格與費用以交易視窗顯示為準。"
+      body: "/shop menu 開啟商店，選擇商品與數量後確認交易。\n可買賣的品項、價格與費用以交易視窗顯示為準。"
     profile:
       label: "個人與 Discord"
       title: "個人與 Discord"
-      body: "個人總覽顯示玩家資料；稱號與整合資訊依權限及已啟用的插件提供。\nDiscord 功能啟用時，可輸入 /discord 查看綁定方式。"
+      body: "個人總覽顯示玩家資料；稱號與整合資訊依權限及已啟用的插件提供。\nDiscord 功能啟用時，可輸入 /discord menu 查看綁定方式。"
     rules:
       label: "遊玩公約"
       title: "遊玩公約"
@@ -397,7 +397,7 @@ plan:
 registration:
   profile:
     description: "玩家資料與城市通入口；管理員另有 title、note、legacy、admin、plan"
-    usage: "/profile [collection | select <ID|none> | help [頁] | mytitle [稱號|clear] | title <玩家> [稱號|clear] | note <玩家> [文字|clear] | legacy [list|confirm <舊名稱> <玩家>] | admin | plan <status|mode|fields> | <玩家>]"
+    usage: "/profile [menu | collection | select <ID|none> | help [頁] | mytitle [稱號|clear] | title <玩家> [稱號|clear] | note <玩家> [文字|clear] | legacy [list|confirm <舊名稱> <玩家>] | admin | plan <status|mode|fields> | <玩家>]"
 
 menuDiscordAdmin: "Discord 管理"
 

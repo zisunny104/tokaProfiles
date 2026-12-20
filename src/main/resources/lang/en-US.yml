@@ -6,7 +6,7 @@ help:
   footer: "§7Page §a${0}§7/§a${1}§7; use §e/profile help <page>§7 to turn"
   profiles:
     - "*|§6=== §f§ltokaProfiles help§r §6=== §7(<required>, [optional])"
-    - "*|§e/profile §7- §bOpen City Pass (overview, teleport, wallet, claims); players only"
+    - "*|§e/profile menu §7- §bOpen City Pass (overview, teleport, wallet, claims); players only"
     - "*|§e/profile help [page] §7- §bShow this help"
     - "self|§bYour title (needs tokaProfiles.title.self):"
     - "collection|§e/profile collection, select <ID|none> §7- §bView collected titles, select one or unequip"
@@ -197,7 +197,7 @@ log:
 welcome:
   page1:
     title: "KASTW - Welcome"
-    text: "Hi ${0}, welcome to the §aKAS.TW§b survival server§r!\nWe are an MCBE survival server from Taiwan, running since 2013. This page shows you around; read it and off you go.\n§e>>Places to know§r\n§bSpawn§r: the teleport area beside it takes you anywhere, and the City Pass (compass) opens the teleport menu too.\n§bResource world§r: mine, chop and gather here; it is the only place on the server where gathering is allowed.\n§bCities§r: you are assigned a city when you join; claims in your own city are cheaper.\n§bShop§r: sell what you gather for silver and buy what you need; type /shop.\n§e>>Money and claims§r\nSilver is the main currency; gold comes from support and events. To build, claim land first: break and click with a wooden hoe to pick two corners, then type /land set <name>; /land tpl sets the teleport point.\n§e>>Join Discord§r\nCome to our Discord! Once your game account is linked, Discord and the game share chat and commands. Three steps:\n1. Type §b/discord link§r in game to get a code\n2. In Discord type §b/link code:YOUR_CODE§r\n3. When you see the link confirmation you are done; the code works once, do not share it\n§e>>Rules§r\n‧ The peace city is a survival map; claims are three-dimensional and include height\n‧ No mining, chopping or other gathering in the peace city; go to the resource world\n‧ Roads and paths of the peace city must not be broken\n‧ City roads in the main world and the 5 blocks above them must not be changed\n‧ Do not destroy what others built\n‧ No cheats or illegal items\n‧ Do not ask admins for permissions\n‧ Be polite and do not spam\nBreaking the rules leads to warnings, loss of items or a ban; for questions or appeals use our Discord.\n§aWhen you are ready, off you go. Have fun!§r"
+    text: "Hi ${0}, welcome to the §aKAS.TW§b survival server§r!\nWe are an MCBE survival server from Taiwan, running since 2013. This page shows you around; read it and off you go.\n§e>>Places to know§r\n§bSpawn§r: the teleport area beside it takes you anywhere, and the City Pass (compass) opens the teleport menu too.\n§bResource world§r: mine, chop and gather here; it is the only place on the server where gathering is allowed.\n§bCities§r: you are assigned a city when you join; claims in your own city are cheaper.\n§bShop§r: sell what you gather for silver and buy what you need; type /shop menu.\n§e>>Money and claims§r\nSilver is the main currency; gold comes from support and events. To build, claim land first: break and click with a wooden hoe to pick two corners, then type /land set <name>; /land tpl sets the teleport point.\n§e>>Join Discord§r\nCome to our Discord! Once your game account is linked, Discord and the game share chat and commands. Three steps:\n1. Type §b/discord link§r in game to get a code\n2. In Discord type §b/link code:YOUR_CODE§r\n3. When you see the link confirmation you are done; the code works once, do not share it\n§e>>Rules§r\n‧ The peace city is a survival map; claims are three-dimensional and include height\n‧ No mining, chopping or other gathering in the peace city; go to the resource world\n‧ Roads and paths of the peace city must not be broken\n‧ City roads in the main world and the 5 blocks above them must not be changed\n‧ Do not destroy what others built\n‧ No cheats or illegal items\n‧ Do not ask admins for permissions\n‧ Be polite and do not spam\nBreaking the rules leads to warnings, loss of items or a ban; for questions or appeals use our Discord.\n§aWhen you are ready, off you go. Have fun!§r"
   next: "Next"
   start: "Start playing"
   ready: "§e>>§bPlayer ${0} is ready to start life on the server d(`･∀･)b§r"
@@ -235,7 +235,7 @@ citypass:
     teleport:
       label: "Teleport"
       title: "Teleport"
-      body: "/portal opens public destinations and player teleport requests; /spawn goes to the configured spawn point.\n/tph opens your homes. Availability depends on server settings and permissions."
+      body: "/portal menu opens public destinations and player teleport requests; /spawn goes to the configured spawn point.\n/tph opens your homes. Availability depends on server settings and permissions."
     land:
       label: "Claims"
       title: "Claims"
@@ -247,11 +247,11 @@ citypass:
     shop:
       label: "Shop"
       title: "Shop"
-      body: "/shop opens the shop. Choose a product and quantity, then confirm the trade.\nAvailable items, prices and fees are shown in the trade window."
+      body: "/shop menu opens the shop. Choose a product and quantity, then confirm the trade.\nAvailable items, prices and fees are shown in the trade window."
     profile:
       label: "Profile and Discord"
       title: "Profile and Discord"
-      body: "Overview shows your profile. Titles and linked information depend on permissions and enabled plugins.\nWhen Discord linking is enabled, use /discord for linking instructions."
+      body: "Overview shows your profile. Titles and linked information depend on permissions and enabled plugins.\nWhen Discord linking is enabled, use /discord menu for linking instructions."
     rules:
       label: "Rules"
       title: "Rules"
@@ -291,7 +291,7 @@ plan:
 registration:
   profile:
     description: "Player profile and city pass; admins also have title, note, legacy, admin, plan"
-    usage: "/profile [collection | select <ID|none> | help [page] | mytitle [title|clear] | title <player> [title|clear] | note <player> [text|clear] | legacy [list|confirm <old name> <player>] | admin | plan <status|mode|fields> | <player>]"
+    usage: "/profile [menu | collection | select <ID|none> | help [page] | mytitle [title|clear] | title <player> [title|clear] | note <player> [text|clear] | legacy [list|confirm <old name> <player>] | admin | plan <status|mode|fields> | <player>]"
 
 menuDiscordAdmin: "Discord administration"
 
