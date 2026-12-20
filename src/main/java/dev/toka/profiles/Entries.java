@@ -27,7 +27,7 @@ final class Entries {
             entry(Group.DISPLAY, "ui.admin.btnBoards", "textures/items/sign", "tokaSigns", "sign boards", "tokaSigns.boards", "tokaSigns.admin"),
             entry(Group.DISPLAY, "ui.admin.btnAnnounce", "textures/items/paper", "tokaDisplay", "display", "tokaDisplay.broadcast.manage", "tokaDisplay.motd.manage"),
             entry(Group.ECONOMY, "ui.admin.btnEconomy", "textures/items/gold_ingot", "tokaEconomy", "economy menu", "tokaEconomy.admin"),
-            entry(Group.ECONOMY, "ui.admin.btnRewards", "textures/items/nether_star", "tokaRewards", "reward menu", "tokaRewards.admin"),
+            entry(Group.ECONOMY, "ui.admin.btnRewards", "textures/items/nether_star", "tokaRewards", "reward admin", "tokaRewards.admin"),
             entry(Group.ECONOMY, "ui.admin.btnShop", "textures/items/emerald", "tokaShop", "shop admin", "tokashop.admin"),
             entry(Group.WORLD, "ui.admin.btnWorlds", "textures/items/compass_item", "tokaWorlds", "world menu", "tokaWorlds.admin"),
             entry(Group.SERVER, "menuDiscordAdmin", "textures/items/paper", "tokaDiscordLink", "discord status", "tokaDiscordLink.admin"),
