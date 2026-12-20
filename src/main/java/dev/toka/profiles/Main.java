@@ -28,6 +28,8 @@ public final class Main extends PluginBase implements cn.nukkit.event.Listener {
         registerCommand("profile", "tokaProfiles.self", messages.text("registration.profile.description"), messages.text("registration.profile.usage"), "profiles");
   suggest("profile",
   new CommandParameter[]{CommandParameter.newEnum("動作",unique(new String[]{"help"})),CommandParameter.newType("頁",true,CommandParamType.INT)},
+  new CommandParameter[]{CommandParameter.newEnum("動作",unique(new String[]{"collection"}))},
+  new CommandParameter[]{CommandParameter.newEnum("動作",unique(new String[]{"select"})),CommandParameter.newType("ID",CommandParamType.STRING)},
   new CommandParameter[]{CommandParameter.newEnum("動作",unique(new String[]{"mytitle"}))},
   new CommandParameter[]{CommandParameter.newEnum("動作",unique(new String[]{"mytitle"})),CommandParameter.newEnum("清除",unique(new String[]{"clear"}))},
   new CommandParameter[]{CommandParameter.newEnum("動作",unique(new String[]{"mytitle"})),CommandParameter.newType("稱號",CommandParamType.RAWTEXT)},
@@ -155,6 +157,7 @@ public final class Main extends PluginBase implements cn.nukkit.event.Listener {
  private void sendHelp(CommandSender sender,String page){
   java.util.function.Predicate<String> allowed=tag->switch(tag){
    case "*"->true;
+   case "collection"->sender instanceof Player && sender.hasPermission("tokaProfiles.self") && sender.hasPermission(CollectionWindow.PERMISSION);
    case "self"->sender.hasPermission(dev.toka.profiles.command.SelfTitle.PERMISSION);
    case "title"->sender.hasPermission(dev.toka.profiles.command.TitleAdmin.PERMISSION);
    case "note"->sender.hasPermission("tokaProfiles.note");
@@ -173,11 +176,20 @@ public final class Main extends PluginBase implements cn.nukkit.event.Listener {
  /** Identities of people who are not online, from LuckPerms and the profile */
  public OfflineIdentities offline(){if(offline==null)offline=new OfflineIdentities(this);return offline;}
  public ProfileRepository profiles(){if(profiles==null||profiles.state()!=ProfileRepository.State.READY)throw new IllegalStateException("Profiles unavailable");return profiles;}
+ public java.util.concurrent.CompletableFuture<Boolean> grantCollectedTitle(java.util.UUID uuid,String id,String title){return profiles().grantCollectedTitle(uuid,id,title).thenApply(done->{if(isEnabled())getServer().getScheduler().scheduleTask(this,()->{if(isEnabled())getServer().getPlayer(uuid).ifPresent(Player::sendCommandData);});return true;});}
+ public String titleCollectionJson(java.util.UUID uuid){return new com.google.gson.Gson().toJson(profiles().find(uuid).map(TitleCollection::owned).orElse(java.util.Map.of()));}
+ void openCollection(Player player){new CollectionWindow(this,forms).open(player);}
  public void openCityPass(Player player){if(cityPass!=null)cityPass.menu(player);}
  @Override public boolean onCommand(CommandSender sender,Command command,String label,String[] args){
   if(planControl!=null&&planControl.command(sender,args,"tokaProfiles.admin"))return true;
   if(args.length>0&&args[0].equalsIgnoreCase("help")){sendHelp(sender,args.length>1?args[1]:null);return true;}
   if(args.length>0&&args[0].equalsIgnoreCase("admin")){if(!(sender instanceof Player self)){sender.sendMessage(messages.text("err.playerOnly"));return true;}if(adminWindows==null||!AdminWindows.allowed(self)){sender.sendMessage(messages.text("err.noNotePermission"));return true;}adminWindows.open(self);return true;}
+  if(args.length>0&&java.util.Set.of("collection","select").contains(args[0].toLowerCase(java.util.Locale.ROOT))){
+   if(!(sender instanceof Player player)){sender.sendMessage(messages.text("err.playerOnly"));return true;}
+   var window=new CollectionWindow(this,forms);
+   if(args[0].equalsIgnoreCase("select")&&args.length==2)window.choose(player,args[1]);else window.open(player);
+   return true;
+  }
   if(args.length>0&&args[0].equalsIgnoreCase("legacy")){legacyCommand(sender,args);return true;}
   if(args.length>0&&args[0].equalsIgnoreCase("note")){noteCommand(sender,args);return true;}
   if(args.length>0&&(args[0].equalsIgnoreCase("title")||args[0].equalsIgnoreCase("titles"))){
@@ -221,7 +233,9 @@ public final class Main extends PluginBase implements cn.nukkit.event.Listener {
     /** Commands are registered here, not in plugin.yml, so that their texts come from the language files. */
     private void registerCommand(String name, String permission, String description, String usage, String... aliases) {
         if (getCommand(name) != null) return;
-        var command = new cn.nukkit.command.PluginCommand<>(name, this);
+        var command = new cn.nukkit.command.PluginCommand<Main>(name, this) {
+   @Override public cn.nukkit.command.data.CommandDataVersions generateCustomCommandData(Player player){return CollectionCommands.prepare(player,super.generateCustomCommandData(player),Main.this);}
+  };
         command.setDescription(description);
         command.setUsage(usage);
         if (permission != null) command.setPermission(permission);

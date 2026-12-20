@@ -9,6 +9,7 @@ help:
     - "*|§e/profile §7- §bOpen City Pass (overview, teleport, wallet, claims); players only"
     - "*|§e/profile help [page] §7- §bShow this help"
     - "self|§bYour title (needs tokaProfiles.title.self):"
+    - "collection|§e/profile collection, select <ID|none> §7- §bView collected titles, select one or unequip"
     - "self|§e/profile mytitle §7- §bShow your title"
     - "self|§e/profile mytitle <title> §7- §bSet your title (length limit and cooldown; colours need tokaProfiles.title.color, use & instead of §)"
     - "self|§e/profile mytitle clear §7- §bClear your title"
@@ -290,6 +291,17 @@ plan:
 registration:
   profile:
     description: "Player profile and city pass; admins also have title, note, legacy, admin, plan"
-    usage: "/profile [help [page] | mytitle [title|clear] | title <player> [title|clear] | note <player> [text|clear] | legacy [list|confirm <old name> <player>] | admin | plan <status|mode|fields> | <player>]"
+    usage: "/profile [collection | select <ID|none> | help [page] | mytitle [title|clear] | title <player> [title|clear] | note <player> [text|clear] | legacy [list|confirm <old name> <player>] | admin | plan <status|mode|fields> | <player>]"
 
 menuDiscordAdmin: "Discord administration"
+
+collection:
+  title: Title collection
+  denied: '§cYou do not have permission to use the title collection.'
+  none: No title
+  current: 'Current title: ${0}'
+  back: Back to city pass
+  previous: Previous
+  next: Next
+  failed: '§cCould not select the title. Check ownership and profile service availability.'
+  selected: '§aSelected title updated.'

@@ -32,6 +32,7 @@ help:
     - "*|§e/profile §7- §b開啟城市通（個人總覽、傳送、錢包、領地），限遊戲內玩家"
     - "*|§e/profile help [頁] §7- §b顯示此說明"
     - "self|§b自己的稱號（需要 tokaProfiles.title.self）："
+    - "collection|§e/profile collection、select <ID|none> §7- §b查看收藏、選用或卸下稱號"
     - "self|§e/profile mytitle §7- §b查看自己的稱號"
     - "self|§e/profile mytitle <稱號> §7- §b設定自己的稱號（有長度限制與等待時間；色碼需要 tokaProfiles.title.color，用 & 代替 §）"
     - "self|§e/profile mytitle clear §7- §b清除自己的稱號"
@@ -396,6 +397,17 @@ plan:
 registration:
   profile:
     description: "玩家資料與城市通入口；管理員另有 title、note、legacy、admin、plan"
-    usage: "/profile [help [頁] | mytitle [稱號|clear] | title <玩家> [稱號|clear] | note <玩家> [文字|clear] | legacy [list|confirm <舊名稱> <玩家>] | admin | plan <status|mode|fields> | <玩家>]"
+    usage: "/profile [collection | select <ID|none> | help [頁] | mytitle [稱號|clear] | title <玩家> [稱號|clear] | note <玩家> [文字|clear] | legacy [list|confirm <舊名稱> <玩家>] | admin | plan <status|mode|fields> | <玩家>]"
 
 menuDiscordAdmin: "Discord 管理"
+
+collection:
+  title: 稱號收藏
+  denied: '§c你沒有使用稱號收藏的權限。'
+  none: 不使用稱號
+  current: '目前稱號：${0}'
+  back: 返回城市通
+  previous: 上一頁
+  next: 下一頁
+  failed: '§c無法選用稱號，請確認已擁有該稱號及資料服務狀態。'
+  selected: '§a已更新目前稱號。'

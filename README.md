@@ -7,6 +7,7 @@
 - **城市通**：玩家輸入 `/profile`，看到自己的名稱與識別碼；尚未有資料時會提示「尚未完成玩家資料搬遷」。
 - **功能入口**：城市通依權限與已啟用的插件列出傳送、錢包、商店、領地、獎勵、Discord、告示牌教學等項目；管理入口分為玩家資料、世界與保護、經濟與獎勵、公告與看板、伺服器管理。沒有啟用、缺少指令或無權使用的功能不會出現。
 - **稱號**：管理員可設定玩家稱號，支援空白與色碼，最長 255 字元。稱號只用來顯示，不代表任何權限。
+- **稱號收藏**：獎勵稱號加入收藏，由玩家選用或卸下；不自動取代目前稱號，也不授予權限。切換時會保留原有稱號供日後選回。
 - **同名處理**：同名但 UUID 不同的玩家視為不同人；用名稱查詢時若對到多位，不會任選一位，請改用 UUID。
 
 城市通主選單與舊名稱清單每頁最多 8 筆；設施由領地管理內開啟。入口與位置見 [選單說明](docs/MENUS.md)。
@@ -17,6 +18,8 @@
 | --- | --- |
 | `/profile` | 開啟城市通查看自己的資料 |
 | `/profile help` | 顯示說明 |
+| `/profile collection` | 開啟自己的稱號收藏；城市通也有入口 |
+| `/profile select <ID｜none>` | 選用已擁有的稱號，`none` 卸下；ID 提供自動補齊 |
 | `/profile mytitle [稱號｜clear]` | 查看、設定或清除自己的稱號（需要 `tokaProfiles.title.self`） |
 
 ## 管理指令
@@ -31,6 +34,12 @@
 
 `/profile titles` 與 `/profile title` 相同。`tokaProfiles.self` 預設所有人，可開啟城市通；`tokaProfiles.title.admin` 預設 OP。
 
+
+收藏稱號與自訂稱號可同時持有，目前一次選用一個，不疊加顯示。`none` 只卸下顯示，不刪除收藏。
+
+稱號收藏需要 `tokaProfiles.self` 與 `tokaProfiles.title.collection`（預設開放），只能選用自己持有的稱號。`mytitle` 自訂文字仍使用原有獨立權限。收藏存在既有玩家資料的偏好欄位，不需轉換格式，支援 sqlite、json、yaml。
+
+可信插件可呼叫 `Main.grantCollectedTitle(UUID, id, title)`，回傳 `CompletableFuture<Boolean>`；同 ID、同內容可安全重試，不同內容不覆寫。`titleCollectionJson(UUID)` 回傳已持有的 ID 與文字。原有 `title()` 與 `updateTitle` API 保留。
 
 ## 設定 config.yml
 

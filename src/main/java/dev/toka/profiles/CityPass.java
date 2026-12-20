@@ -141,6 +141,7 @@ final class CityPass implements Listener {
             if (!Entries.shown(Entries.PLAYER, p).contains(entry)) { p.sendMessage(text("ui.entryUnavailable")); return; }
             plugin.getServer().dispatchCommand(p, entry.command());
         }));
+        if (player.hasPermission(CollectionWindow.PERMISSION)) items.add(Forms.Item.of(text("collection.title"), "textures/items/name_tag", plugin::openCollection));
         items.add(Forms.Item.of(text("citypass.main.profile"), ICON_PROFILE, p -> overview.open(p, p.getUniqueId(), this::menu)));
         items.add(Forms.Item.of(text("citypass.main.status"), ICON_STATUS, this::status));
         items.add(Forms.Item.of(text("citypass.main.help"), ICON_HELP, this::help));

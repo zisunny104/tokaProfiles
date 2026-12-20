@@ -50,7 +50,7 @@ public class LangFileTest {
             int bar = line.indexOf('|');
             assertTrue("untagged help line: " + line, bar > 0);
             String tag = line.substring(0, bar);
-            assertTrue("unknown tag " + tag, java.util.Set.of("*", "title", "self", "note", "legacy", "plan").contains(tag));
+            assertTrue("unknown tag " + tag, java.util.Set.of("*", "title", "self", "collection", "note", "legacy", "plan").contains(tag));
         }
     }
 

@@ -1,12 +1,15 @@
 name: tokaProfiles
 main: dev.toka.profiles.Main
-version: "0.5.44"
+version: "0.6.0"
 api: ["1.0.0"]
 author: zisunny104
 load: STARTUP
 softdepend: [Plan, tokaSigns]
 description: Nukkit 玩家身分、偏好與稱號服務，並提供背景分批資料搬遷
 permissions:
+  tokaProfiles.title.collection:
+    description: 收藏稱號的查看、選用與卸下
+    default: true
   tokaProfiles.self:
     description: "開啟城市通並查看個人總覽（/profile、/profile help）"
     default: true
