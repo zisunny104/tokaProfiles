@@ -7,6 +7,12 @@ import java.util.Set;
 import org.junit.Test;
 
 public class EntriesTest {
+    @Test public void discordAdminHasAServerCategoryEntryWithoutPlayerUsePermission() {
+        var entries = Entries.shown(Entries.ADMIN, "tokaDiscordLink"::equals, "tokaDiscordLink.admin"::equals);
+        assertEquals(1, entries.size());
+        assertEquals(Entries.Group.SERVER, entries.getFirst().group());
+        assertEquals("discord status", entries.getFirst().command());
+    }
     @Test public void onlyRunningPluginsTheReaderMayUse() {
         assertTrue(Entries.shown(Entries.PLAYER, name -> false, node -> true).isEmpty());
         assertEquals(1, Entries.shown(Entries.PLAYER, Set.of("tokaPortal", "tokaShop")::contains, node -> false).size());

@@ -30,6 +30,7 @@ final class Entries {
             entry(Group.ECONOMY, "ui.admin.btnRewards", "textures/items/nether_star", "tokaRewards", "reward menu", "tokaRewards.admin"),
             entry(Group.ECONOMY, "ui.admin.btnShop", "textures/items/emerald", "tokaShop", "shop admin", "tokashop.admin"),
             entry(Group.WORLD, "ui.admin.btnWorlds", "textures/items/compass_item", "tokaWorlds", "world menu", "tokaWorlds.admin"),
+            entry(Group.SERVER, "menuDiscordAdmin", "textures/items/paper", "tokaDiscordLink", "discord status", "tokaDiscordLink.admin"),
             entry(Group.SERVER, "ui.admin.btnServer", "textures/items/clock_item", "tokaAnchor", "anchor", "tokaanchor.admin"));
 
     private Entries() {}

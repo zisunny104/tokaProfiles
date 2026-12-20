@@ -130,3 +130,5 @@ Java 版本見 `pom.xml`。建置：`build.ps1`。
 Copyright © zisunny104 與貢獻者。
 
 [授權沿革與致謝](ACKNOWLEDGMENTS.md)
+
+管理 → 伺服器管理包含 Anchor 與 Discord 入口，各自依插件狀態與管理權限顯示。
