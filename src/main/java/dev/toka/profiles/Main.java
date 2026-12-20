@@ -101,7 +101,7 @@ public final class Main extends PluginBase implements cn.nukkit.event.Listener {
  private void rememberIdentity(Player player){
   try{
    String now=DisplayLink.identities(player::hasPermission);
-   profiles().find(player.getUniqueId()).filter(p->!now.equals(p.preferences().getOrDefault("identity",""))).ifPresent(p->profiles().put(p.withPreference("identity",now)));
+   profiles().find(player.getUniqueId()).filter(p->!now.equals(p.preferences().getOrDefault("identity",""))).ifPresent(p->profiles().change(p.uuid(),current->current.withPreference("identity",now)));
   }catch(RuntimeException unavailable){/* the next login records it */}
  }
  @cn.nukkit.event.EventHandler(priority=cn.nukkit.event.EventPriority.MONITOR) public void left(cn.nukkit.event.player.PlayerQuitEvent e){if(inheritance!=null&&profiles!=null)rememberIdentity(e.getPlayer());}
@@ -116,7 +116,7 @@ public final class Main extends PluginBase implements cn.nukkit.event.Listener {
   if(found.isEmpty())return java.util.concurrent.CompletableFuture.completedFuture(false);
   String note=Notes.append(found.get().preferences().getOrDefault("note",""),line.strip().replace("\n"," "));
   if(note.length()>1000)return java.util.concurrent.CompletableFuture.completedFuture(false);
-  return self.profiles.put(found.get().withPreference("note",note)).thenApply(done->true);
+  return self.profiles.updateNote(uuid,found.get().preferences().getOrDefault("note",""),note).thenApply(done->true);
  }
  /** /profile note <player or UUID> [text|clear]: a free text about a player, for administrators. */
  private void noteCommand(CommandSender sender,String[] args){
@@ -130,7 +130,7 @@ public final class Main extends PluginBase implements cn.nukkit.event.Listener {
   if(args.length==2){var text=profile.preferences().getOrDefault("note","");sender.sendMessage(text.isBlank()?messages.text("note.none",profile.name()):messages.text("note.show",profile.name(),text));return;}
   String text=args[2].equalsIgnoreCase("clear")&&args.length==3?"":String.join(" ",java.util.Arrays.copyOfRange(args,2,args.length));
   if(text.length()>1000){sender.sendMessage(messages.text("note.tooLong"));return;}
-  repository.put(profile.withPreference("note",text)).whenComplete((done,failure)->getServer().getScheduler().scheduleTask(this,()->sender.sendMessage(failure==null?messages.text(text.isEmpty()?"note.cleared":"note.saved",profile.name()):messages.text("err.title.notSaved",failure.getClass().getSimpleName()))));
+  repository.updateNote(profile.uuid(),profile.preferences().getOrDefault("note",""),text).whenComplete((done,failure)->getServer().getScheduler().scheduleTask(this,()->sender.sendMessage(failure==null?messages.text(text.isEmpty()?"note.cleared":"note.saved",profile.name()):messages.text("err.title.notSaved",failure.getClass().getSimpleName()))));
  }
  private void legacyCommand(CommandSender sender,String[] args){
   if(!sender.hasPermission("tokaProfiles.legacy")){sender.sendMessage(messages.text("err.noLegacyPermission"));return;}

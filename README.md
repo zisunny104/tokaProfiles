@@ -37,7 +37,7 @@
 
 收藏稱號與自訂稱號可同時持有，目前一次選用一個，不疊加顯示。`none` 只卸下顯示，不刪除收藏。
 
-稱號收藏需要 `tokaProfiles.self` 與 `tokaProfiles.title.collection`（預設開放），只能選用自己持有的稱號。`mytitle` 自訂文字仍使用原有獨立權限。收藏存在既有玩家資料的偏好欄位，不需轉換格式，支援 sqlite、json、yaml。
+稱號收藏需要 `tokaProfiles.self` 與 `tokaProfiles.title.collection`（預設開放），只能選用自己持有的稱號。`mytitle` 自訂文字仍使用原有獨立權限。收藏存在既有玩家資料的偏好欄位，不需轉換格式，支援 sqlite、json、yaml。備註、身分、歡迎狀態與舊名更新均保留稱號收藏。
 
 可信插件可呼叫 `Main.grantCollectedTitle(UUID, id, title)`，回傳 `CompletableFuture<Boolean>`；同 ID、同內容可安全重試，不同內容不覆寫。`titleCollectionJson(UUID)` 回傳已持有的 ID 與文字。原有 `title()` 與 `updateTitle` API 保留。
 

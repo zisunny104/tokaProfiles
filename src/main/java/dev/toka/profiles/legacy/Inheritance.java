@@ -32,7 +32,7 @@ public final class Inheritance {
         // A player who has never been here reads the welcome pages; one who comes back under an old name does not.
         boolean returning = book.find(name).filter(r -> r.claimedBy() == null).isPresent();
         Profile current = existing == null ? new Profile(uuid, name, Set.of(), returning ? Map.of() : Map.of("welcome", "pending"), null) : existing.name().equals(name) ? existing : existing.withName(name);
-        CompletableFuture<Void> saved = current == existing ? CompletableFuture.completedFuture(null) : profiles.put(current);
+        CompletableFuture<Void> saved = current == existing ? CompletableFuture.completedFuture(null) : existing == null ? profiles.put(current) : profiles.change(uuid,latest->latest.withName(name));
         return saved.thenComposeAsync(done -> resolve(uuid, name), main);
     }
 
@@ -52,13 +52,14 @@ public final class Inheritance {
         }
     }
 
+    private Profile adoptFields(Profile profile,LegacyRecord record,boolean includeId){
+        Profile merged=profile.title().isEmpty()&&!record.title().isBlank()&&record.title().length()<=255?profile.withTitle(record.title()):profile;
+        Profile noted=!record.note().isBlank()&&profile.preferences().getOrDefault(NOTE,"").isBlank()?merged.withPreference(NOTE,record.note()):merged;
+        return includeId&&profile.legacyId().isEmpty()&&!record.legacyId().isBlank()?noted.withLegacyId(record.legacyId()):noted;
+    }
     /** Takes what the old record knew into the profile, then makes the name mean this account. */
     private CompletableFuture<Void> adopt(LegacyRecord record, UUID uuid) {
-        Profile profile = profiles.find(uuid).orElseThrow();
-        Profile merged = profile.title().isEmpty() && !record.title().isBlank() && record.title().length() <= 255 ? profile.withTitle(record.title()) : profile;
-        Profile noted = !record.note().isBlank() && profile.preferences().getOrDefault(NOTE, "").isBlank() ? merged.withPreference(NOTE, record.note()) : merged;
-        Profile withId = profile.legacyId().isEmpty() && !record.legacyId().isBlank() ? noted.withLegacyId(record.legacyId()) : noted;
-        return profiles.put(withId).exceptionallyComposeAsync(failure -> profiles.put(noted), main).thenRunAsync(() -> {
+        return profiles.change(uuid,current->adoptFields(current,record,true)).exceptionallyComposeAsync(failure->profiles.change(uuid,current->adoptFields(current,record,false)),main).thenRunAsync(()->{
             try {
                 if (book.claim(record.name(), uuid)) info.accept("舊名稱 " + record.name() + " 已由 " + uuid + " 取回");
             } catch (IOException failure) {

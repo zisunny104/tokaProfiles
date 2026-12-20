@@ -71,7 +71,7 @@ final class Welcome implements Listener {
         player.setGamemode(0);
         try {
             var repository = plugin.profiles();
-            repository.find(player.getUniqueId()).ifPresent(p -> repository.put(p.withPreference(PREFERENCE, DONE)));
+            repository.find(player.getUniqueId()).ifPresent(p -> repository.change(p.uuid(),current->current.withPreference(PREFERENCE,DONE)));
         } catch (RuntimeException unavailable) { /* shown again at the next login */ }
         plugin.getServer().broadcastMessage(messages.text("welcome.ready", player.getName()));
     }

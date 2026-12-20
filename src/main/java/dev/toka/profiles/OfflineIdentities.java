@@ -68,7 +68,7 @@ final class OfflineIdentities {
 
     private void remember(UUID id, String now) {
         plugin.getServer().getScheduler().scheduleTask(plugin, () -> {
-            try { plugin.profiles().find(id).filter(p -> !now.equals(p.preferences().get("identity"))).ifPresent(p -> plugin.profiles().put(p.withPreference("identity", now))); }
+            try { plugin.profiles().find(id).filter(p -> !now.equals(p.preferences().get("identity"))).ifPresent(p -> plugin.profiles().change(p.uuid(),current->current.withPreference("identity",now))); }
             catch (RuntimeException unavailable) { /* looked up again next time */ }
         });
     }

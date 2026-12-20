@@ -21,11 +21,12 @@ public final class TitleCollection {
             if (!owned.get(id).equals(text)) throw new IllegalArgumentException("Title ID has different content");
             return profile;
         }
-        if (owned.size() >= 1000) throw new IllegalStateException("Title collection full");
+        if (owned.size() >= 1000) throw new IllegalArgumentException("Title collection full");
         return profile.withPreference(PREFIX + id, text);
     }
 
     public static Profile select(Profile profile, String id) {
+        if(id==null)throw new IllegalArgumentException("Title ID required");
         var owned = owned(profile);
         if (!id.equals("none") && !owned.containsKey(id)) throw new IllegalArgumentException("Title not owned");
         if (!profile.title().isBlank() && !owned.containsValue(profile.title())) {
