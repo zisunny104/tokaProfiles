@@ -313,3 +313,5 @@ entry:
   playerOnly: 'This command is only available in game.'
   menu: '/profile menu Open player menu'
   admin: '/profile admin Open administration'
+
+trainManagementEntry: Train administration

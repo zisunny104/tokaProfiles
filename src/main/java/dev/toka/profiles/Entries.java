@@ -17,7 +17,7 @@ final class Entries {
             entry("citypass.main.land", "textures/items/map_filled", "tokaLand", "land menu", "tokaland.use"),
             entry("citypass.main.rewards", "textures/items/nether_star", "tokaRewards", "reward menu", "tokaRewards.use"),
             entry("citypass.main.discord", "textures/items/paper", "tokaDiscordLink", "discord menu", "tokaDiscordLink.use"),
-            entry("citypass.main.signs", "textures/items/sign", "tokaSigns", "sign guide", "tokaSigns.guide"));
+            entry("citypass.main.signs", "textures/items/sign", "tokaSigns", "sign menu", "tokaSigns.guide"));
 
     static final List<Entry> ADMIN = List.of(
             entry(Group.WORLD, "ui.admin.btnRegions", "textures/items/map_filled", "tokaRegions", "region menu", "tokaregions.admin"),
@@ -30,6 +30,7 @@ final class Entries {
             entry(Group.ECONOMY, "ui.admin.btnRewards", "textures/items/nether_star", "tokaRewards", "reward admin", "tokaRewards.admin"),
             entry(Group.ECONOMY, "ui.admin.btnShop", "textures/items/emerald", "tokaShop", "shop admin", "tokashop.admin"),
             entry(Group.WORLD, "ui.admin.btnWorlds", "textures/items/compass_item", "tokaWorlds", "world admin", "tokaWorlds.admin"),
+            entry(Group.WORLD, "trainManagementEntry", "textures/items/minecart_normal", "tokaTrain", "train admin", "tokatrain.admin"),
             entry(Group.SERVER, "menuDiscordAdmin", "textures/items/paper", "tokaDiscordLink", "discord admin", "tokaDiscordLink.admin"),
             entry(Group.SERVER, "ui.admin.btnServer", "textures/items/clock_item", "tokaAnchor", "anchor admin", "tokaanchor.admin"));
 
@@ -58,7 +59,16 @@ final class Entries {
             return found != null && found.isEnabled();
         }, player::hasPermission).stream().filter(entry -> {
             var command = player.getServer().getCommandMap().getCommand(entry.command().split(" ", 2)[0]);
-            return command != null && command.testPermissionSilent(player);
+            if (command == null || !command.testPermissionSilent(player)) return false;
+            var owner = plugins.getPlugin(entry.plugin());
+            if (owner == null || !owner.isEnabled()) return false;
+            if (command instanceof cn.nukkit.command.PluginIdentifiableCommand identified) {
+                if (identified.getPlugin() != owner) return false;
+            } else if (command.getClass().getClassLoader() != owner.getClass().getClassLoader()) return false;
+            String[] parts = entry.command().split(" ", 3);
+            if (parts.length == 1) return true;
+            return command.getCommandParameters().values().stream().anyMatch(parameters -> parameters.length > 0
+                    && parameters[0].enumData != null && parameters[0].enumData.getValues().contains(parts[1]));
         }).toList();
     }
 }

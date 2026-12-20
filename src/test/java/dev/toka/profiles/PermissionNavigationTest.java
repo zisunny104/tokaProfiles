@@ -70,10 +70,34 @@ public class PermissionNavigationTest {
         for (var item : root.subList(1, root.size())) {
             item.action().accept(f.player);
             verify(forms, atLeastOnce()).menu(eq(f.player), anyString(), anyString(), menus.capture());
-            assertTrue(menus.getValue().size() <= 5);
+            assertTrue(menus.getValue().size() <= 6);
             assertTrue(menus.getValue().size() > 1);
         }
         verify(f.server, never()).dispatchCommand(any(), anyString());
+    }
+    @Test public void everyCityPassEntryRechecksPluginPermissionAndCommandAvailability() {
+        var all=new ArrayList<>(Entries.PLAYER);all.addAll(Entries.ADMIN);
+        for(var entry:all){
+            Fixture f=new Fixture();f.permissions.addAll(entry.permissions());
+            assertEquals(List.of(entry),Entries.shown(List.of(entry),f.player));
+            when(f.plugins.get(entry.plugin()).isEnabled()).thenReturn(false);assertTrue(Entries.shown(List.of(entry),f.player).isEmpty());
+            when(f.plugins.get(entry.plugin()).isEnabled()).thenReturn(true);
+            String root=entry.command().split(" ",2)[0];var command=f.commands.get(root);
+            when(command.testPermissionSilent(f.player)).thenReturn(false);assertTrue(Entries.shown(List.of(entry),f.player).isEmpty());
+            when(command.testPermissionSilent(f.player)).thenReturn(true);
+            f.commands.remove(root);assertTrue(Entries.shown(List.of(entry),f.player).isEmpty());f.commands.put(root,command);
+            if(!entry.permissions().isEmpty()){f.permissions.clear();assertTrue(Entries.shown(List.of(entry),f.player).isEmpty());}
+        }
+    }
+    @Test public void oldTrainCommandsAndConflictingPluginCommandsAreNotOffered() {
+        Fixture f=new Fixture();f.permissions.add("tokatrain.admin");
+        var entry=Entries.ADMIN.stream().filter(value->value.plugin().equals("tokaTrain")).findFirst().orElseThrow();
+        assertEquals(List.of(entry),Entries.shown(List.of(entry),f.player));
+        var command=f.commands.get("train");when(command.getCommandParameters()).thenReturn(Map.of());
+        assertTrue(Entries.shown(List.of(entry),f.player).isEmpty());
+        Fixture conflict=new Fixture();conflict.permissions.add("tokatrain.admin");
+        when(((cn.nukkit.command.PluginIdentifiableCommand)conflict.commands.get("train")).getPlugin()).thenReturn(mock(Plugin.class));
+        assertTrue(Entries.shown(List.of(entry),conflict.player).isEmpty());
     }
     private Messages messages() throws Exception {
         return new Messages(getClass().getClassLoader(), Files.createTempDirectory("menu-permissions"), "zh-TW", ignored -> {});
@@ -92,7 +116,14 @@ public class PermissionNavigationTest {
             var all = new ArrayList<>(Entries.PLAYER); all.addAll(Entries.ADMIN);
             for (var entry : all) {
                 plugins.computeIfAbsent(entry.plugin(), name -> { var plugin = mock(Plugin.class); when(plugin.isEnabled()).thenReturn(true); return plugin; });
-                commands.computeIfAbsent(entry.command().split(" ", 2)[0], name -> { var command = mock(Command.class); when(command.testPermissionSilent(player)).thenReturn(true); return command; });
+                commands.computeIfAbsent(entry.command().split(" ", 2)[0], name -> { cn.nukkit.command.PluginCommand<Plugin> command = mock(cn.nukkit.command.PluginCommand.class); when(command.getPlugin()).thenReturn(plugins.get(entry.plugin())); when(command.testPermissionSilent(player)).thenReturn(true); return command; });
+            }
+            Map<String,Set<String>> actions=new HashMap<>();
+            for(var entry:all){String[] parts=entry.command().split(" ",3);if(parts.length>1)actions.computeIfAbsent(parts[0],ignored->new LinkedHashSet<>()).add(parts[1]);}
+            for(var entry:commands.entrySet()){
+                var words=new ArrayList<>(actions.getOrDefault(entry.getKey(),Set.of()));
+                var parameter=cn.nukkit.command.data.CommandParameter.newEnum("action",new cn.nukkit.command.data.CommandEnum("Fixture_"+entry.getKey(),words));
+                when(entry.getValue().getCommandParameters()).thenReturn(Map.of("actions",new cn.nukkit.command.data.CommandParameter[]{parameter}));
             }
             when(manager.getPlugin(anyString())).thenAnswer(call -> plugins.get(call.getArgument(0)));
             when(map.getCommand(anyString())).thenAnswer(call -> commands.get(call.getArgument(0)));

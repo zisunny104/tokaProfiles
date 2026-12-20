@@ -419,3 +419,5 @@ entry:
   playerOnly: '只能在遊戲內使用。'
   menu: '/profile menu 開啟一般視窗'
   admin: '/profile admin 開啟管理視窗'
+
+trainManagementEntry: 列車管理

@@ -13,6 +13,11 @@ public class EntriesTest {
         assertEquals(Entries.Group.SERVER, entries.getFirst().group());
         assertEquals("discord admin", entries.getFirst().command());
     }
+    @Test public void trainManagementIsUnderWorldAndRequiresTrainAdministration() {
+        var entries=Entries.shown(Entries.ADMIN,"tokaTrain"::equals,"tokatrain.admin"::equals);
+        assertEquals(1,entries.size());assertEquals(Entries.Group.WORLD,entries.getFirst().group());assertEquals("train admin",entries.getFirst().command());
+        assertTrue(Entries.shown(Entries.ADMIN,"tokaTrain"::equals,"tokatrain.use"::equals).isEmpty());
+    }
     @Test public void onlyRunningPluginsTheReaderMayUse() {
         assertTrue(Entries.shown(Entries.PLAYER, name -> false, node -> true).isEmpty());
         assertEquals(1, Entries.shown(Entries.PLAYER, Set.of("tokaPortal", "tokaShop")::contains, node -> false).size());
