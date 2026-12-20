@@ -99,6 +99,33 @@ public class PermissionNavigationTest {
         when(((cn.nukkit.command.PluginIdentifiableCommand)conflict.commands.get("train")).getPlugin()).thenReturn(mock(Plugin.class));
         assertTrue(Entries.shown(List.of(entry),conflict.player).isEmpty());
     }
+    @SuppressWarnings("unchecked")
+    @Test public void homeShowsEveryAvailableEntryWithoutCloseOrPageButtons() throws Exception {
+        Fixture f=new Fixture();f.permissions.add("tokaProfiles.self");f.permissions.add(CollectionWindow.PERMISSION);f.permissions.add(AdminWindows.NOTE);
+        Entries.PLAYER.forEach(entry->f.permissions.addAll(entry.permissions()));
+        Main main=mock(Main.class);when(main.getServer()).thenReturn(f.server);
+        Forms forms=mock(Forms.class);Messages text=messages();
+        new CityPass(main,text,forms,mock(Overview.class),mock(AdminWindows.class)).menu(f.player);
+        ArgumentCaptor<List<Forms.Item>> entries=ArgumentCaptor.forClass(List.class);
+        verify(forms).menu(eq(f.player),eq(text.text("citypass.main.title")),eq(""),entries.capture());
+        assertEquals(12,entries.getValue().size());
+        assertEquals(text.text(Entries.PLAYER.getFirst().key()),entries.getValue().getFirst().label());
+        for(var item:entries.getValue()){
+            assertNotEquals(text.text("citypass.close"),item.label());
+            assertNotEquals(text.text("ui.previousPage"),item.label());
+            assertNotEquals(text.text("ui.nextPage"),item.label());
+        }
+    }
+    @SuppressWarnings("unchecked")
+    @Test public void revokedCityPassPermissionBlocksAnAlreadyOpenHomeEntry() throws Exception {
+        Fixture f=new Fixture();f.permissions.add("tokaProfiles.self");Main main=mock(Main.class);when(main.getServer()).thenReturn(f.server);
+        Forms forms=mock(Forms.class);
+        new CityPass(main,messages(),forms,mock(Overview.class),mock(AdminWindows.class)).menu(f.player);
+        ArgumentCaptor<List<Forms.Item>> entries=ArgumentCaptor.forClass(List.class);
+        verify(forms).menu(eq(f.player),anyString(),eq(""),entries.capture());
+        f.permissions.remove("tokaProfiles.self");entries.getValue().getFirst().action().accept(f.player);
+        verify(f.server,never()).dispatchCommand(any(),anyString());
+    }
     private Messages messages() throws Exception {
         return new Messages(getClass().getClassLoader(), Files.createTempDirectory("menu-permissions"), "zh-TW", ignored -> {});
     }

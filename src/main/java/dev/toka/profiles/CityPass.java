@@ -123,7 +123,7 @@ final class CityPass implements Listener {
     // ---- the pages ----
 
     private static final String ICON_PROFILE = "textures/items/name_tag", ICON_STATUS = "textures/items/clock_item",
-            ICON_HELP = "textures/items/book_written", ICON_ADMIN = "textures/items/diamond", ICON_CLOSE = "textures/ui/cancel", ICON_BACK = "textures/ui/arrow_left",
+            ICON_HELP = "textures/items/book_written", ICON_ADMIN = "textures/items/diamond", ICON_BACK = "textures/ui/arrow_left",
             ICON_TITLE = "textures/items/name_tag";
 
     private Forms.Item back(Consumer<Player> target) { return Forms.Item.of(text("citypass.back"), ICON_BACK, target); }
@@ -147,8 +147,10 @@ final class CityPass implements Listener {
         items.add(Forms.Item.of(text("citypass.main.help"), ICON_HELP, this::help));
         if (AdminWindows.allowed(player)) items.add(Forms.Item.of(text("citypass.main.admin"), ICON_ADMIN, admin::open));
 
-        forms.paged(player, text("citypass.main.title"), "", items, 0,
-                Forms.Item.of(text("citypass.close"), ICON_CLOSE, p -> {}), text("ui.previousPage"), text("ui.nextPage"), this::allowed);
+        var shown = items.stream().map(item -> Forms.Item.of(item.label(), item.icon(), p -> {
+            if (allowed(p) && item.action() != null) item.action().accept(p);
+        })).toList();
+        forms.menu(player, text("citypass.main.title"), "", shown);
     }
 
     private void status(Player player) {
