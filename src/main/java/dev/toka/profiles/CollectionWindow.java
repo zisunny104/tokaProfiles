@@ -21,7 +21,7 @@ final class CollectionWindow {
             items.add(Forms.Item.of(text("none"), null, p -> choose(p, "none")));
             TitleCollection.owned(profile).forEach((id, name) -> items.add(Forms.Item.of(name + " [" + id + "]", null, p -> choose(p, id))));
             forms.paged(player, text("title"), text("current", profile.title().isEmpty() ? text("none") : profile.title()), items, 0,
-                    Forms.Item.of(text("back"), null, p -> plugin.getServer().dispatchCommand(p, "profile")), text("previous"), text("next"), this::allowed);
+                    Forms.Item.of(text("back"), null, p -> plugin.getServer().dispatchCommand(p, "profile menu")), text("previous"), text("next"), this::allowed);
         } catch (RuntimeException error) { player.sendMessage(text("failed")); }
     }
     void choose(Player player, String id) {

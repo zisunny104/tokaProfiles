@@ -8,6 +8,7 @@ final class CollectionCommands {
     static CommandDataVersions prepare(Player player, CommandDataVersions data, Main plugin) {
         if (data == null) return null;
         Set<String> words = new HashSet<>(List.of("help"));
+        if (player.hasPermission("tokaProfiles.self")) words.add("menu");
         if (player.hasPermission("tokaProfiles.title.self")) words.add("mytitle");
         if (player.hasPermission("tokaProfiles.title.admin")) words.addAll(List.of("title", "titles"));
         if (player.hasPermission("tokaProfiles.note")) words.add("note");

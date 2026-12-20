@@ -11,7 +11,7 @@ public class EntriesTest {
         var entries = Entries.shown(Entries.ADMIN, "tokaDiscordLink"::equals, "tokaDiscordLink.admin"::equals);
         assertEquals(1, entries.size());
         assertEquals(Entries.Group.SERVER, entries.getFirst().group());
-        assertEquals("discord status", entries.getFirst().command());
+        assertEquals("discord admin", entries.getFirst().command());
     }
     @Test public void onlyRunningPluginsTheReaderMayUse() {
         assertTrue(Entries.shown(Entries.PLAYER, name -> false, node -> true).isEmpty());

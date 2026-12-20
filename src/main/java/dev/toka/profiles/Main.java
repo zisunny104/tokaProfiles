@@ -44,6 +44,7 @@ public final class Main extends PluginBase implements cn.nukkit.event.Listener {
   new CommandParameter[]{CommandParameter.newEnum("動作",unique(new String[]{"legacy"})),CommandParameter.newEnum("確認",unique(new String[]{"confirm"})),CommandParameter.newType("舊名稱",CommandParamType.STRING),who},
   new CommandParameter[]{CommandParameter.newEnum("動作",unique(new String[]{"legacy"})),CommandParameter.newEnum("核准",unique(new String[]{"approve"})),CommandParameter.newType("舊名稱",CommandParamType.STRING),who},
   new CommandParameter[]{CommandParameter.newEnum("動作",unique(new String[]{"legacy"})),CommandParameter.newEnum("取消",unique(new String[]{"cancel"})),CommandParameter.newType("舊名稱",CommandParamType.STRING)},
+  new CommandParameter[]{CommandParameter.newEnum("動作",unique(new String[]{"menu"}))},
   new CommandParameter[]{CommandParameter.newEnum("動作",unique(new String[]{"admin"}))},
   new CommandParameter[]{who},
   new CommandParameter[]{CommandParameter.newEnum("動作",unique(new String[]{"plan"})),CommandParameter.newEnum("Plan動作",unique(new String[]{"status"}))},
@@ -182,7 +183,20 @@ public final class Main extends PluginBase implements cn.nukkit.event.Listener {
  public void openCityPass(Player player){if(cityPass!=null)cityPass.menu(player);}
  @Override public boolean onCommand(CommandSender sender,Command command,String label,String[] args){
   if(planControl!=null&&planControl.command(sender,args,"tokaProfiles.admin"))return true;
+        if (args.length == 0) {
+            sender.sendMessage(messages.text("entry.description"));
+            if (sender instanceof cn.nukkit.Player && (sender.hasPermission("tokaProfiles.self"))) sender.sendMessage(messages.text("entry.menu"));
+            sender.sendMessage(messages.text("entry.help"));
+            if (sender instanceof cn.nukkit.Player && (adminWindows!=null && AdminWindows.allowed((Player)sender))) sender.sendMessage(messages.text("entry.admin"));
+            return true;
+        }
   if(args.length>0&&args[0].equalsIgnoreCase("help")){sendHelp(sender,args.length>1?args[1]:null);return true;}
+  if(args.length>0&&args[0].equalsIgnoreCase("menu")){
+   if(args.length!=1){sendHelp(sender,null);return true;}
+   if(!(sender instanceof Player self)){sender.sendMessage(messages.text("err.playerOnly"));return true;}
+   if(!self.hasPermission("tokaProfiles.self")){sender.sendMessage(messages.text("ui.noPermission"));return true;}
+   openCityPass(self);return true;
+  }
   if(args.length>0&&args[0].equalsIgnoreCase("admin")){if(!(sender instanceof Player self)){sender.sendMessage(messages.text("err.playerOnly"));return true;}if(adminWindows==null||!AdminWindows.allowed(self)){sender.sendMessage(messages.text("err.noNotePermission"));return true;}adminWindows.open(self);return true;}
   if(args.length>0&&java.util.Set.of("collection","select").contains(args[0].toLowerCase(java.util.Locale.ROOT))){
    if(!(sender instanceof Player player)){sender.sendMessage(messages.text("err.playerOnly"));return true;}
@@ -214,7 +228,7 @@ public final class Main extends PluginBase implements cn.nukkit.event.Listener {
    if(found.isEmpty()){sender.sendMessage(messages.text("err.legacy.noPlayer"));return true;}
    overview.open(player,found.get().uuid(),null);return true;
   }
-  openCityPass(player);return true;}
+  sendHelp(sender,null);return true;}
  @Override public void onDisable(){running=null;DisplayLink.unregister(this);workers.forEach(Thread::interrupt);workers.clear();closePlan();if(book!=null)try{book.close();}catch(Exception e){getLogger().warning(messages.text("log.closeFailed",e.getClass().getSimpleName()));}if(profiles!=null)try{profiles.close();}catch(Exception e){getLogger().error(messages.text("log.writerCloseFailed"),e);}}
  private void closePlan(){if(planControl!=null)planControl.registered(false);if(plan!=null)try{plan.close();}catch(Exception|LinkageError e){getLogger().warning(messages.text("plan.unavailable",e.getClass().getSimpleName()));}finally{plan=null;}}
  private void refreshPlan(){closePlan();

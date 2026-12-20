@@ -11,27 +11,27 @@ final class Entries {
     record Entry(String key, String icon, String plugin, String command, List<String> permissions, Group group) {}
 
     static final List<Entry> PLAYER = List.of(
-            entry("citypass.main.teleport", "textures/items/compass_item", "tokaPortal", "portal"),
+            entry("citypass.main.teleport", "textures/items/compass_item", "tokaPortal", "portal menu"),
             entry("citypass.main.wallet", "textures/items/gold_ingot", "tokaEconomy", "balance", "tokaEconomy.balance"),
-            entry("citypass.main.shop", "textures/items/emerald", "tokaShop", "shop", "tokashop.use"),
+            entry("citypass.main.shop", "textures/items/emerald", "tokaShop", "shop menu", "tokashop.use"),
             entry("citypass.main.land", "textures/items/map_filled", "tokaLand", "land menu", "tokaland.use"),
-            entry("citypass.main.rewards", "textures/items/nether_star", "tokaRewards", "reward", "tokaRewards.use"),
-            entry("citypass.main.discord", "textures/items/paper", "tokaDiscordLink", "discord", "tokaDiscordLink.use"),
+            entry("citypass.main.rewards", "textures/items/nether_star", "tokaRewards", "reward menu", "tokaRewards.use"),
+            entry("citypass.main.discord", "textures/items/paper", "tokaDiscordLink", "discord menu", "tokaDiscordLink.use"),
             entry("citypass.main.signs", "textures/items/sign", "tokaSigns", "sign guide", "tokaSigns.guide"));
 
     static final List<Entry> ADMIN = List.of(
             entry(Group.WORLD, "ui.admin.btnRegions", "textures/items/map_filled", "tokaRegions", "region menu", "tokaregions.admin"),
-            entry(Group.WORLD, "ui.admin.btnProtect", "textures/items/iron_chestplate", "tokaProtect", "protect menu", "tokaprotect.admin", "toka.identity.admin"),
+            entry(Group.WORLD, "ui.admin.btnProtect", "textures/items/iron_chestplate", "tokaProtect", "protect admin", "tokaprotect.admin", "toka.identity.admin"),
             entry(Group.WORLD, "ui.admin.btnLand", "textures/items/map_filled", "tokaLand", "land menu", "tokaland.admin"),
-            entry(Group.DISPLAY, "ui.admin.btnSigns", "textures/items/sign", "tokaSigns", "sign menu", "tokaSigns.manage", "tokaSigns.admin"),
+            entry(Group.DISPLAY, "ui.admin.btnSigns", "textures/items/sign", "tokaSigns", "sign admin", "tokaSigns.manage", "tokaSigns.admin"),
             entry(Group.DISPLAY, "ui.admin.btnBoards", "textures/items/sign", "tokaSigns", "sign boards", "tokaSigns.boards", "tokaSigns.admin"),
-            entry(Group.DISPLAY, "ui.admin.btnAnnounce", "textures/items/paper", "tokaDisplay", "display", "tokaDisplay.broadcast.manage", "tokaDisplay.motd.manage"),
-            entry(Group.ECONOMY, "ui.admin.btnEconomy", "textures/items/gold_ingot", "tokaEconomy", "economy menu", "tokaEconomy.admin"),
+            entry(Group.DISPLAY, "ui.admin.btnAnnounce", "textures/items/paper", "tokaDisplay", "display admin", "tokaDisplay.broadcast.manage", "tokaDisplay.motd.manage"),
+            entry(Group.ECONOMY, "ui.admin.btnEconomy", "textures/items/gold_ingot", "tokaEconomy", "economy admin", "tokaEconomy.admin"),
             entry(Group.ECONOMY, "ui.admin.btnRewards", "textures/items/nether_star", "tokaRewards", "reward admin", "tokaRewards.admin"),
             entry(Group.ECONOMY, "ui.admin.btnShop", "textures/items/emerald", "tokaShop", "shop admin", "tokashop.admin"),
-            entry(Group.WORLD, "ui.admin.btnWorlds", "textures/items/compass_item", "tokaWorlds", "world menu", "tokaWorlds.admin"),
-            entry(Group.SERVER, "menuDiscordAdmin", "textures/items/paper", "tokaDiscordLink", "discord status", "tokaDiscordLink.admin"),
-            entry(Group.SERVER, "ui.admin.btnServer", "textures/items/clock_item", "tokaAnchor", "anchor", "tokaanchor.admin"));
+            entry(Group.WORLD, "ui.admin.btnWorlds", "textures/items/compass_item", "tokaWorlds", "world admin", "tokaWorlds.admin"),
+            entry(Group.SERVER, "menuDiscordAdmin", "textures/items/paper", "tokaDiscordLink", "discord admin", "tokaDiscordLink.admin"),
+            entry(Group.SERVER, "ui.admin.btnServer", "textures/items/clock_item", "tokaAnchor", "anchor admin", "tokaanchor.admin"));
 
     private Entries() {}
 

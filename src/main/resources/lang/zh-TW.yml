@@ -411,3 +411,11 @@ collection:
   next: 下一頁
   failed: '§c無法選用稱號，請確認已擁有該稱號及資料服務狀態。'
   selected: '§a已更新目前稱號。'
+
+
+entry:
+  description: '玩家資料、偏好與稱號服務。'
+  help: '/profile help 查看指令說明'
+  playerOnly: '只能在遊戲內使用。'
+  menu: '/profile menu 開啟一般視窗'
+  admin: '/profile admin 開啟管理視窗'

@@ -305,3 +305,11 @@ collection:
   next: Next
   failed: '§cCould not select the title. Check ownership and profile service availability.'
   selected: '§aSelected title updated.'
+
+
+entry:
+  description: 'Player profiles, preferences and titles.'
+  help: '/profile help View commands'
+  playerOnly: 'This command is only available in game.'
+  menu: '/profile menu Open player menu'
+  admin: '/profile admin Open administration'
