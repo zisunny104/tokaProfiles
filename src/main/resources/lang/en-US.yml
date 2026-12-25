@@ -276,6 +276,8 @@ legacy:
 status:
   noTitle: "(none)"
 plan:
+  titled: 'Players with a title'
+  titledShare: 'Share with a title'
   missing: '§ePlan was requested but is not ready; /${0} plan mode auto detects it automatically.'
   detected: '§bPlan detected, current mode §a${0}§b; /${1} plan status shows the settings.'
   configureFailed: '§ePlan setup not completed: §a${0}'

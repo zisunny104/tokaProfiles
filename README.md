@@ -96,7 +96,7 @@ getServer().getPluginManager().registerEvent(type.asSubclass(Event.class), liste
 
 ### Plan 整合
 
-提供 `exists`（玩家資料是否存在）、`title`（稱號）、`count`（全服資料筆數），不含歷史名稱、舊 ID 或偏好。資料庫未就緒時回報未就緒，不顯示空資料。
+提供 `exists`（玩家資料是否存在）、`title`（稱號）、`count`（全服資料筆數）、`titled`（有稱號人數與比例），不含歷史名稱、舊 ID 或偏好。資料庫未就緒時回報未就緒，不顯示空資料。
 
 模式 `plan.mode`：`auto`（預設，偵測到可用的 Plan 即啟用）、`enable`（未就緒時提示）、`disable`（不提供資料）。欄位 `plan.fields`：`all`（預設）、`none` 或指定欄位。
 

@@ -382,6 +382,8 @@ status:
   noTitle: "（沒有）"
 
 plan:
+  titled: '有稱號的玩家'
+  titledShare: '有稱號比例'
   missing: '§e已要求啟用 Plan，但 Plan 尚未就緒；/${0} plan mode auto 可改為自動偵測。'
   detected: '§b已偵測到 Plan，目前模式 §a${0}§b；/${1} plan status 可查看設定。'
   configureFailed: '§ePlan 設定未完成：§a${0}'

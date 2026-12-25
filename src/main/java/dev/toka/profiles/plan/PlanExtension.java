@@ -3,6 +3,8 @@ import com.djrapitops.plan.capability.CapabilityService;
 import com.djrapitops.plan.extension.*;
 import com.djrapitops.plan.extension.annotation.*;
 import com.djrapitops.plan.extension.builder.ExtensionDataBuilder;
+import com.djrapitops.plan.extension.icon.Color;
+import com.djrapitops.plan.extension.icon.Family;
 import dev.toka.profiles.storage.ProfileRepository;
 import java.util.*;
 import java.util.function.Function;
@@ -25,11 +27,18 @@ public final class PlanExtension implements DataExtension,AutoCloseable {
  @Override public CallEvents[] callExtensionMethodsOn(){return new CallEvents[]{CallEvents.PLAYER_JOIN,
   CallEvents.PLAYER_LEAVE,CallEvents.PLAYER_PERIODICAL,CallEvents.SERVER_EXTENSION_REGISTER,CallEvents.SERVER_PERIODICAL};}
  @DataBuilderProvider public ExtensionDataBuilder player(UUID id){var value=snapshot(id);var b=newExtensionDataBuilder();
-  if(fields.contains("exists"))b.addValue(Boolean.class,b.valueBuilder(text.apply("plan.exists")).buildBoolean(value.exists()));
-  if(fields.contains("title") && value.exists())b.addValue(String.class,b.valueBuilder(text.apply("plan.title")).buildString(value.title()));
+  if(fields.contains("exists"))b.addValue(Boolean.class,b.valueBuilder(text.apply("plan.exists")).icon("id-card",Family.SOLID,Color.BLUE).priority(90).buildBoolean(value.exists()));
+  if(fields.contains("title") && value.exists())b.addValue(String.class,b.valueBuilder(text.apply("plan.title")).icon("tag",Family.SOLID,Color.PURPLE).priority(100).showInPlayerTable().buildString(value.title().replaceAll("§.","")));
   return b;}
  @DataBuilderProvider public ExtensionDataBuilder server(){
   if(!active || profiles.state()!=ProfileRepository.State.READY)throw new NotReadyException();var b=newExtensionDataBuilder();
-  if(fields.contains("count"))b.addValue(Long.class,b.valueBuilder(text.apply("plan.count")).buildNumber((long)profiles.snapshot().size()));return b;}
+  var all=profiles.snapshot().values();
+  if(fields.contains("count"))b.addValue(Long.class,b.valueBuilder(text.apply("plan.count")).icon("id-card",Family.SOLID,Color.BLUE).priority(100).buildNumber((long)all.size()));
+  if(fields.contains("titled")){
+   long titled=all.stream().filter(p->!p.title().isEmpty()).count();
+   b.addValue(Long.class,b.valueBuilder(text.apply("plan.titled")).icon("tag",Family.SOLID,Color.PURPLE).priority(90).buildNumber(titled));
+   if(!all.isEmpty())b.addValue(Double.class,b.valueBuilder(text.apply("plan.titledShare")).icon("percent",Family.SOLID,Color.PURPLE).priority(80).buildPercentage((double)titled/all.size()));
+  }
+  return b;}
  @Override public void close(){active=false;if(registered!=null){registered.unregister(this);registered=null;}}
 }

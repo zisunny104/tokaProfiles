@@ -49,7 +49,7 @@ public final class Main extends PluginBase implements cn.nukkit.event.Listener {
   new CommandParameter[]{who},
   new CommandParameter[]{CommandParameter.newEnum("動作",unique(new String[]{"plan"})),CommandParameter.newEnum("Plan動作",unique(new String[]{"status"}))},
   new CommandParameter[]{CommandParameter.newEnum("動作",unique(new String[]{"plan"})),CommandParameter.newEnum("Plan動作",unique(new String[]{"mode"})),CommandParameter.newEnum("模式",unique(new String[]{"auto","enable","disable"}))},
-  new CommandParameter[]{CommandParameter.newEnum("動作",unique(new String[]{"plan"})),CommandParameter.newEnum("Plan動作",unique(new String[]{"fields"})),CommandParameter.newEnum("欄位",unique(new String[]{"all","none","exists","title","count"}))});
+  new CommandParameter[]{CommandParameter.newEnum("動作",unique(new String[]{"plan"})),CommandParameter.newEnum("Plan動作",unique(new String[]{"fields"})),CommandParameter.newEnum("欄位",unique(new String[]{"all","none","exists","title","count","titled"}))});
   DisplayLink.register(this,getConfig().getString("nametag.title-suffix","§6-"));
   Texts.use(messages);try{Backend backend=Backend.valueOf(getConfig().getString("storage.backend","sqlite").toUpperCase(java.util.Locale.ROOT));var active=localPath(getConfig().getString("storage.active-directory","storage"));profiles=ProfileRepository.open(new StoreConfig(backend,active,1),getConfig().getInt("storage.queue-capacity",128));getLogger().info(messages.text("log.ready",profiles.snapshot().size()));workers.add(offline().fillMissing());startLegacy(backend);getServer().getPluginManager().registerEvents(this,this);refreshPlan();}catch(Exception e){getLogger().error(messages.text("log.storageInitFailed"),e);getServer().getPluginManager().disablePlugin(this);}}
  private void startLegacy(Backend backend)throws Exception {
@@ -232,9 +232,9 @@ public final class Main extends PluginBase implements cn.nukkit.event.Listener {
  @Override public void onDisable(){running=null;DisplayLink.unregister(this);workers.forEach(Thread::interrupt);workers.clear();closePlan();if(book!=null)try{book.close();}catch(Exception e){getLogger().warning(messages.text("log.closeFailed",e.getClass().getSimpleName()));}if(profiles!=null)try{profiles.close();}catch(Exception e){getLogger().error(messages.text("log.writerCloseFailed"),e);}}
  private void closePlan(){if(planControl!=null)planControl.registered(false);if(plan!=null)try{plan.close();}catch(Exception|LinkageError e){getLogger().warning(messages.text("plan.unavailable",e.getClass().getSimpleName()));}finally{plan=null;}}
  private void refreshPlan(){closePlan();
-  if(planControl==null)planControl=new dev.toka.profiles.plan.PlanControl(this,this::refreshPlan,()->java.util.Set.of("exists","title","count"),(key,args)->messages.text(key,args),"profiles");var plugin=getServer().getPluginManager().getPlugin("Plan");
+  if(planControl==null)planControl=new dev.toka.profiles.plan.PlanControl(this,this::refreshPlan,()->java.util.Set.of("exists","title","count","titled"),(key,args)->messages.text(key,args),"profiles");var plugin=getServer().getPluginManager().getPlugin("Plan");
   if(profiles==null||!planControl.shouldRegister())return;
-  try{var fields=new java.util.HashSet<String>();for(String key:java.util.List.of("exists","title","count"))if(planControl.options().has(key))fields.add(key);
+  try{var fields=new java.util.HashSet<String>();for(String key:java.util.List.of("exists","title","count","titled"))if(planControl.options().has(key))fields.add(key);
    var extension=new dev.toka.profiles.plan.PlanExtension(profiles,fields,key->messages.text(key));
    if(extension.register()){plan=extension;planControl.registered(true);getLogger().info(messages.text("plan.ready"));}else getLogger().warning(messages.text("plan.unsupported"));
   }catch(RuntimeException|LinkageError e){getLogger().warning(messages.text("plan.unavailable",e.getClass().getSimpleName()));}}
