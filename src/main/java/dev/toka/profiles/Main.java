@@ -119,7 +119,7 @@ public final class Main extends PluginBase implements cn.nukkit.event.Listener {
   if(note.length()>1000)return java.util.concurrent.CompletableFuture.completedFuture(false);
   return self.profiles.updateNote(uuid,found.get().preferences().getOrDefault("note",""),note).thenApply(done->true);
  }
- /** /profile note <player or UUID> [text|clear]: a free text about a player, for administrators. */
+ /** /profile note &lt;player or UUID&gt; [text|clear]: a free text about a player, for administrators. */
  private void noteCommand(CommandSender sender,String[] args){
   if(!sender.hasPermission("tokaProfiles.note")){sender.sendMessage(messages.text("err.noNotePermission"));return;}
   ProfileRepository repository;try{repository=profiles();}catch(IllegalStateException e){sender.sendMessage(messages.text("err.profilesNotReady"));return;}

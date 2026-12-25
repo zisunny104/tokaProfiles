@@ -30,7 +30,7 @@ public final class SelfTitle {
 
     private final Map<UUID, Long> lastChange = new ConcurrentHashMap<>();
 
-    /** The title with colours as the game writes them (& becomes the section sign), or null with the reason in {@code out}. */
+    /** The title with colours as the game writes them (&amp; becomes the section sign), or null with the reason in {@code out}. */
     public static Problem check(String title, boolean mayColour, Rules rules) {
         for (int i = 0; i < title.length(); i++) if (Character.isISOControl(title.charAt(i))) return new Problem("err.title.control", null);
         boolean colour = title.indexOf('§') >= 0 || title.indexOf('&') >= 0;
