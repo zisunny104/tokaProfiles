@@ -1,7 +1,7 @@
 # tokaProfiles 設定檔（繁體中文註解）
 # 修改後需重新啟動伺服器才會套用。
 
-# 顯示語言，決定 lang/<語言>.yml 的文字。目前提供：zh-TW（繁體中文）。
+# 顯示語言，決定 lang/<語言>.yml 的文字。目前提供：zh-TW（繁體中文）、en-US（英文）。
 # 伺服器擁有者可在 plugins/tokaProfiles/lang/ 放同名檔案覆蓋個別文字。
 language: zh-TW
 # /profile help 每頁行數（3 以上的整數）

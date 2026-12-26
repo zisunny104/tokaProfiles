@@ -74,7 +74,6 @@ ui:
   nextPage: "Next page"
   back: "Back"
   cancel: "§cCancel"
-  passwordPrompt: "Database password: "
   overview:
     heading: "Overview"
     headingOf: "Overview of ${0}"
@@ -175,7 +174,6 @@ ui:
       queryHint: "Part of a name; empty lists all"
       list: "Old names waiting for confirmation"
       none: "No matching old name"
-      more: "${0} found, only the first ${1} listed; narrow the search"
       item: "${0} (${1} accounts)"
       detail: "Old name ${0}"
       name: "Old name: ${0}"
@@ -312,7 +310,6 @@ collection:
 entry:
   description: 'Player profiles, preferences and titles.'
   help: '/profile help View commands'
-  playerOnly: 'This command is only available in game.'
   menu: '/profile menu Open player menu'
   admin: '/profile admin Open administration'
 

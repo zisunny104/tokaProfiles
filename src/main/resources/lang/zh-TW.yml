@@ -116,8 +116,6 @@ ui:
   nextPage: "下一頁"
   back: "返回"
   cancel: "§c取消"
-  # 命令列匯出工具要求輸入資料庫密碼時的提示
-  passwordPrompt: "資料庫密碼："
   overview:
     heading: "個人總覽"
     # ${0}＝玩家名稱
@@ -225,8 +223,6 @@ ui:
       queryHint: "名稱的一部分，留空列出全部"
       list: "等待確認的舊名稱"
       none: "沒有符合的舊名稱"
-      # ${0}＝顯示筆數 ${1}＝列出筆數
-      more: "共 ${0} 筆，只列出前 ${1} 筆，請縮小搜尋"
       # ${0}＝舊名稱 ${1}＝想取回的帳號數
       item: "${0}（${1} 個帳號）"
       # ${0}＝舊名稱
@@ -418,7 +414,6 @@ collection:
 entry:
   description: '玩家資料、偏好與稱號服務。'
   help: '/profile help 查看指令說明'
-  playerOnly: '只能在遊戲內使用。'
   menu: '/profile menu 開啟一般視窗'
   admin: '/profile admin 開啟管理視窗'
 

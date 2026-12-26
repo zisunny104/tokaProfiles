@@ -4,7 +4,7 @@
 
 ## 主要功能
 
-- **城市通**：玩家輸入 `/profile menu`，看到自己的名稱與識別碼；尚未有資料時會提示「尚未完成玩家資料搬遷」。
+- **城市通**：玩家輸入 `/profile menu`，看到自己的名稱與識別碼。
 - **功能入口**：城市通依權限與已啟用的插件列出傳送、錢包、商店、領地、獎勵、Discord、告示牌教學等項目；管理入口分為玩家資料、世界與保護、經濟與獎勵、公告與看板、伺服器管理。沒有啟用、缺少指令或無權使用的功能不會出現。
 - **稱號**：管理員可設定玩家稱號，支援空白與色碼，最長 255 字元。稱號只用來顯示，不代表任何權限。
 - **稱號收藏**：獎勵稱號加入收藏，由玩家選用或卸下；不自動取代目前稱號，也不授予權限。切換時會保留原有稱號供日後選回。
@@ -30,11 +30,18 @@
 | `/profile title` | `/profile title <玩家名稱或 UUID>` | 查看該玩家的稱號 | `tokaProfiles.title.admin` |
 | `/profile title` | `/profile title <玩家名稱或 UUID> <稱號>` | 設定稱號 | `tokaProfiles.title.admin` |
 | `/profile title` | `/profile title <玩家名稱或 UUID> clear` | 清除稱號 | `tokaProfiles.title.admin` |
+| `/profile admin` | `/profile admin` | 開啟管理視窗 | 任一可用的管理項目權限 |
+| `/profile <玩家>` | `/profile <玩家名稱或 UUID>` | 在遊戲內查看該玩家的總覽 | `tokaProfiles.note` |
 | `/profile note` | `/profile note <玩家名稱或 UUID> [文字｜clear]` | 查看、取代或清除備註 | `tokaProfiles.note` |
-| `/profile legacy` | `/profile legacy [list]`、`/profile legacy confirm <舊名稱> <玩家>` | 查看舊名稱、指定歸屬 | `tokaProfiles.legacy` |
+| `/profile legacy` | `/profile legacy [list]` | 查看舊名稱 | `tokaProfiles.legacy` |
+| `/profile legacy` | `/profile legacy confirm <舊名稱> <玩家>` | 指定歸屬，等待 `legacy.confirm-hours` 小時後生效 | `tokaProfiles.legacy` |
+| `/profile legacy` | `/profile legacy approve <舊名稱> <玩家>` | 立即交給該玩家 | `tokaProfiles.legacy` |
+| `/profile legacy` | `/profile legacy cancel <舊名稱>` | 取消等待中的指定 | `tokaProfiles.legacy` |
+| `/profile plan` | `/profile plan <status｜mode｜fields>` | 管理 Plan 展示，見 [Plan 整合](#plan-整合) | `tokaProfiles.admin` |
 
-`/profile titles` 與 `/profile title` 相同。`tokaProfiles.self` 預設所有人，可開啟城市通；`tokaProfiles.title.admin` 預設 OP。
+`/profile titles` 與 `/profile title` 相同。`tokaProfiles.self` 預設所有人，可開啟城市通；`tokaProfiles.title.admin`、`tokaProfiles.note`、`tokaProfiles.legacy`、`tokaProfiles.admin` 預設 OP；`tokaProfiles.title.self` 與 `tokaProfiles.title.color`（自己的稱號可用色碼）預設無人。
 
+身分節點 `toka.identity.admin`、`toka.identity.sponsor`、`toka.identity.linked` 預設無人，由權限群組授予，決定名稱標籤最前面的標記。
 
 收藏稱號與自訂稱號可同時持有，目前一次選用一個，不疊加顯示。`none` 只卸下顯示，不刪除收藏。
 
@@ -52,6 +59,14 @@
 | `storage.backend` | `sqlite` | `sqlite`、`json`、`yaml`；切換後端不會自動搬移既有資料，不能只改這裡 |
 | `storage.queue-capacity` | `128` | 背景寫入佇列容量，滿了會拒絕寫入 |
 | `storage.active-directory` | `storage` | 目前使用的資料目錄 |
+| `help-lines-per-page` | `8` | `/profile help` 每頁行數 |
+| `identity.tags.*` | 見檔案 | 各身分在名稱標籤最前面的標記，留空不顯示；需要 tokaDisplay |
+| `nametag.title-suffix` | `§6-` | 稱號後面的分隔文字；需要 tokaDisplay |
+| `title.self.max-length` | `16` | 玩家自訂稱號的字數上限，不含色碼 |
+| `title.self.cooldown-seconds` | `300` | 兩次自訂稱號的間隔秒數 |
+| `title.self.blocked-words` | 空白 | 自訂稱號不允許的用詞 |
+| `legacy.confirm-hours` | `48` | 指定舊名稱歸屬後，等待幾小時生效 |
+| `plan.mode`、`plan.fields` | `auto`、`all` | Plan 展示，可用指令即時切換 |
 
 ## 串接
 
@@ -116,6 +131,8 @@ getServer().getPluginManager().registerEvent(type.asSubclass(Event.class), liste
 
 | 項目 | 用途 |
 | --- | --- |
+| LuckPerms | 讀取離線玩家的身分 |
+| tokaAnchor | 伺服器管理入口 |
 | tokaDiscordLink | 城市通的 Discord 入口 |
 | tokaDisplay | 名稱標籤顯示稱號 |
 | tokaEconomy | 城市通的錢包 |
@@ -126,6 +143,7 @@ getServer().getPluginManager().registerEvent(type.asSubclass(Event.class), liste
 | tokaRewards | 顯示簽到紀錄 |
 | tokaShop | 城市通的商店入口 |
 | tokaSigns | 告示牌教學與管理入口 |
+| tokaTrain | 列車管理入口 |
 | tokaWorlds | 世界管理入口 |
 | Plan | 統計展示 |
 
